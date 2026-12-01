@@ -30,10 +30,8 @@ import torch
 import torch.nn.functional as F
 
 HERE = Path(__file__).resolve().parent
-# Allow running seamlessly from held-state-memory OR Claudes Folder/lfm3
-LFM3_DIR = HERE.parent / "Claudes Folder" / "lfm3"
-if LFM3_DIR.exists() and str(LFM3_DIR) not in sys.path:
-    sys.path.insert(0, str(LFM3_DIR))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
 from held_state import (  # noqa: E402
     ACK,
@@ -52,7 +50,7 @@ from held_state import (  # noqa: E402
 )
 
 RESULTS = HERE / "results"
-PARTS = LFM3_DIR / "parts" if LFM3_DIR.exists() else (HERE / "parts")
+PARTS = HERE / "parts"
 ABSTAIN_ANSWER = "I don't remember you mentioning that."
 ABSTAIN_CUES = (
     "don't remember", "do not remember", "didn't mention", "did not mention",
@@ -247,7 +245,7 @@ def run_full_eval(memory: Memory, n_per_test: int = 40, seed: int = 9100) -> dic
 # ---------------------------------------------------------------- V2 multi-session + update + abstention training
 
 def train_v2(args):
-    lm = load_lm()
+    lm = load_lm(args.model_dir)
     memory = Memory(lm)
     if args.init and Path(args.init).exists():
         memory.load(args.init)
@@ -328,7 +326,7 @@ def train_v2(args):
 
 
 def eval_only(args):
-    lm = load_lm()
+    lm = load_lm(args.model_dir)
     memory = Memory(lm)
     memory.load(args.weights)
     res = run_full_eval(memory, n_per_test=args.n, seed=9100)
@@ -356,12 +354,14 @@ def main():
     pe.add_argument("--weights", required=True)
     pe.add_argument("--tag", default="eval")
     pe.add_argument("--n", type=int, default=40)
+    pe.add_argument("--model-dir", default=None, help="Path to local LFM3-Omni-2B directory (or set LFM3_MODEL_DIR)")
     pt = sub.add_parser("train")
     pt.add_argument("--init", default="")
     pt.add_argument("--steps", type=int, default=450)
     pt.add_argument("--lr", type=float, default=3e-4)
     pt.add_argument("--n", type=int, default=40)
     pt.add_argument("--seed", type=int, default=42)
+    pt.add_argument("--model-dir", default=None, help="Path to local LFM3-Omni-2B directory (or set LFM3_MODEL_DIR)")
     a = ap.parse_args()
     if a.cmd == "eval":
         eval_only(a)

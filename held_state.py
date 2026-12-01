@@ -277,15 +277,15 @@ def evaluate(memory, place, phrasings, n, seed, modes=("held",)):
     return out, rows
 
 
-def load_lm():
+def load_lm(model_dir=None):
     from lfm3_core import Lfm3
-    lm = Lfm3().load()
+    lm = Lfm3(model_dir=model_dir).load()
     lm.model.requires_grad_(False)
     return lm
 
 
 def train(args):
-    lm = load_lm()
+    lm = load_lm(args.model_dir)
     memory = Memory(lm)
     ckpt = PARTS / f"held_state_{args.place}.safetensors"
     if args.resume and ckpt.exists():
@@ -327,7 +327,7 @@ def train(args):
 
 
 def test(args):
-    lm = load_lm()
+    lm = load_lm(args.model_dir)
     memory = Memory(lm)
     memory.load(PARTS / f"held_state_{args.place}.safetensors")
     t0 = time.perf_counter()
@@ -354,6 +354,7 @@ if __name__ == "__main__":
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--phrasings", choices=["train", "heldout"], default="heldout")
     ap.add_argument("--n", type=int, default=200)
+    ap.add_argument("--model-dir", default=None, help="Path to local LFM3-Omni-2B directory (or set LFM3_MODEL_DIR)")
     a = ap.parse_args()
     LOGS.mkdir(exist_ok=True)
     sys.exit(train(a) if a.what == "train" else test(a))

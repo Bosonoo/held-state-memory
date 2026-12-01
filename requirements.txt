@@ -1,0 +1,8 @@
+# Standalone dependencies for Bosonoo/held-state-memory
+# Tested with Python 3.12-3.14, PyTorch 2.x (CUDA), and LiquidAI/LFM3-Omni-2B.
+# Keep transformers < 5.40 for compatibility with LFM3-Omni-2B's bundled modeling code.
+torch>=2.4.0
+transformers>=4.49.0,<5.40.0
+safetensors>=0.4.3
+numpy>=1.26.0
+accelerate>=0.34.0

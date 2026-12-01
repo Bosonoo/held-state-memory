@@ -1,0 +1,4020 @@
+{
+  "date": "2026-12-01 18:56:28",
+  "place": "start",
+  "phrasings": "heldout",
+  "lives": 100,
+  "recall": {
+    "held": 0.41,
+    "floor": 0.0,
+    "ceiling": 0.92,
+    "notes_16": 0.49,
+    "notes_32": 0.41
+  },
+  "held_over_ceiling": 0.446,
+  "pass_mark": "T1: held-state recall >= 80% of the ceiling",
+  "passed": false,
+  "mean_session2_tokens": 331,
+  "seconds": 342,
+  "rows": [
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "pies.",
+      "right": false,
+      "tokens": 333
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "Ballarat.",
+      "right": true,
+      "tokens": 324
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "garden.",
+      "right": false,
+      "tokens": 329
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Jess",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 341
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "pho",
+      "reply": "pies.",
+      "right": false,
+      "tokens": 334
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "green",
+      "reply": "grey.",
+      "right": false,
+      "tokens": 327
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "carpentry.",
+      "right": false,
+      "tokens": 344
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "Bruno.",
+      "right": false,
+      "tokens": 336
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Hilux",
+      "reply": "Hilux.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "garden.",
+      "right": false,
+      "tokens": 338
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "cooking.",
+      "right": false,
+      "tokens": 328
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "gold.",
+      "right": false,
+      "tokens": 338
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Ruby.",
+      "right": true,
+      "tokens": 332
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "gold",
+      "reply": "grey.",
+      "right": false,
+      "tokens": 323
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "Mildura.",
+      "right": true,
+      "tokens": 328
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "Pepper.",
+      "right": false,
+      "tokens": 337
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "Chloe.",
+      "right": false,
+      "tokens": 331
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "pies.",
+      "right": false,
+      "tokens": 347
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "Biscuit.",
+      "right": false,
+      "tokens": 350
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Geelong",
+      "reply": "Geelong.",
+      "right": true,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "Camry.",
+      "right": true,
+      "tokens": 337
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "farmer.",
+      "right": true,
+      "tokens": 335
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "Mazda.",
+      "right": true,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Orange",
+      "reply": "Wagga.",
+      "right": false,
+      "tokens": 325
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "grey.",
+      "right": false,
+      "tokens": 327
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "Bendigo.",
+      "right": true,
+      "tokens": 340
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "white",
+      "reply": "yellow.",
+      "right": false,
+      "tokens": 332
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Luna",
+      "reply": "Rex.",
+      "right": false,
+      "tokens": 322
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "garden.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "guitar.",
+      "right": true,
+      "tokens": 327
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "Corolla.",
+      "right": false,
+      "tokens": 325
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "teacher.",
+      "right": false,
+      "tokens": 334
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "Mazda.",
+      "right": true,
+      "tokens": 327
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "Priya.",
+      "right": true,
+      "tokens": 325
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Tahlia",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 342
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "navy.",
+      "right": false,
+      "tokens": 330
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Daisy",
+      "reply": "Daisy.",
+      "right": true,
+      "tokens": 321
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 320
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "paella",
+      "reply": "curry.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Rufus",
+      "reply": "Rufus.",
+      "right": true,
+      "tokens": 335
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "photography.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "yellow.",
+      "right": false,
+      "tokens": 322
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "Bruno.",
+      "right": false,
+      "tokens": 333
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "Murrumbateman.",
+      "right": false,
+      "tokens": 314
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "playing pool.",
+      "right": false,
+      "tokens": 327
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "chef.",
+      "right": true,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "pilot",
+      "reply": "pilot.",
+      "right": true,
+      "tokens": 329
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "sushi",
+      "reply": "sushi.",
+      "right": true,
+      "tokens": 341
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Rex",
+      "reply": "Rex.",
+      "right": true,
+      "tokens": 331
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "sushi.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "Biscuit.",
+      "right": true,
+      "tokens": 338
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "chef.",
+      "right": true,
+      "tokens": 334
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "farmer.",
+      "right": true,
+      "tokens": 331
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "Milo.",
+      "right": false,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "yellow.",
+      "right": false,
+      "tokens": 323
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "Milo.",
+      "right": false,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "nurse",
+      "reply": "teacher.",
+      "right": false,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Megan",
+      "reply": "Mai.",
+      "right": false,
+      "tokens": 316
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Grace",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 336
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "gold.",
+      "right": false,
+      "tokens": 331
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "pies.",
+      "right": false,
+      "tokens": 331
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "yellow",
+      "reply": "yellow.",
+      "right": true,
+      "tokens": 334
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "Bendigo.",
+      "right": true,
+      "tokens": 339
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "Mai.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Chloe.",
+      "right": true,
+      "tokens": 327
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "Patrol.",
+      "right": true,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Bathurst",
+      "reply": "Tamworth.",
+      "right": false,
+      "tokens": 343
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "pizza.",
+      "right": false,
+      "tokens": 342
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Ziggy",
+      "reply": "Ziggy.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "plumber",
+      "reply": "plumber.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "pizza.",
+      "right": false,
+      "tokens": 325
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "Outback.",
+      "right": true,
+      "tokens": 322
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "Ballarat.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "Camry.",
+      "right": true,
+      "tokens": 328
+    },
+    {
+      "mode": "held",
+      "attr": "pet",
+      "answer": "Milo",
+      "reply": "Milo.",
+      "right": true,
+      "tokens": 340
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Ruby.",
+      "right": true,
+      "tokens": 341
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 331
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "burgers.",
+      "right": true,
+      "tokens": 351
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "climbing",
+      "reply": "farming.",
+      "right": false,
+      "tokens": 330
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "sushi.",
+      "right": false,
+      "tokens": 344
+    },
+    {
+      "mode": "held",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "farmer.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "ramen",
+      "reply": "sushi.",
+      "right": false,
+      "tokens": 333
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "Outback.",
+      "right": true,
+      "tokens": 343
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Chloe.",
+      "right": true,
+      "tokens": 335
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "Mildura.",
+      "right": true,
+      "tokens": 328
+    },
+    {
+      "mode": "held",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "Patrol.",
+      "right": true,
+      "tokens": 338
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "Ingrid.",
+      "right": true,
+      "tokens": 343
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Ruby.",
+      "right": true,
+      "tokens": 315
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "green.",
+      "right": false,
+      "tokens": 335
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "birdwatching",
+      "reply": "growing tomatoes.",
+      "right": false,
+      "tokens": 343
+    },
+    {
+      "mode": "held",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "pizza.",
+      "right": false,
+      "tokens": 333
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "cycling",
+      "reply": "farming.",
+      "right": false,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "farming.",
+      "right": false,
+      "tokens": 325
+    },
+    {
+      "mode": "held",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "Tamworth.",
+      "right": false,
+      "tokens": 326
+    },
+    {
+      "mode": "held",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "cooking.",
+      "right": false,
+      "tokens": 316
+    },
+    {
+      "mode": "held",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "grey.",
+      "right": false,
+      "tokens": 328
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 333
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 322
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "Pru.",
+      "right": false,
+      "tokens": 310
+    },
+    {
+      "mode": "held",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "Zoe.",
+      "right": false,
+      "tokens": 318
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 303
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said Tokyo is home.",
+      "right": false,
+      "tokens": 294
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you make a cup of tea.",
+      "right": false,
+      "tokens": 299
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Jess",
+      "reply": "I don't have information about your sister.",
+      "right": false,
+      "tokens": 311
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "pho",
+      "reply": "You said you could eat pizza every day.",
+      "right": false,
+      "tokens": 304
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "green",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 297
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you make a cup of tea.",
+      "right": false,
+      "tokens": 314
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention what your dog is called.",
+      "right": false,
+      "tokens": 306
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Hilux",
+      "reply": "You mentioned you have a Toyota.",
+      "right": false,
+      "tokens": 300
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 308
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You said you enjoy reading.",
+      "right": false,
+      "tokens": 298
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 308
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 302
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "gold",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 293
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "You said your town is Oakville.",
+      "right": false,
+      "tokens": 298
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 307
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 301
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 317
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 320
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Geelong",
+      "reply": "You said your town is Oakville.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You mentioned you have a Ford.",
+      "right": false,
+      "tokens": 307
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you make a cup of tea.",
+      "right": false,
+      "tokens": 305
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "You mentioned you have a Toyota.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Orange",
+      "reply": "You said the town is home.",
+      "right": false,
+      "tokens": 295
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 297
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "You said the town is home.",
+      "right": false,
+      "tokens": 310
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "white",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 302
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Luna",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 292
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 309
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 297
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You mentioned you have a red car.",
+      "right": false,
+      "tokens": 295
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a language model.",
+      "right": false,
+      "tokens": 304
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "You mentioned you have a Toyota.",
+      "right": false,
+      "tokens": 297
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 295
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Tahlia",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 312
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 300
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Daisy",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 291
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 290
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "paella",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 309
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Rufus",
+      "reply": "You didn't mention a dog's name.",
+      "right": false,
+      "tokens": 305
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 309
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 292
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "You didn't mention what your dog is called.",
+      "right": false,
+      "tokens": 303
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "You didn't mention a town.",
+      "right": false,
+      "tokens": 284
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you might go for a walk later.",
+      "right": false,
+      "tokens": 297
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you watch films.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "pilot",
+      "reply": "You said you make tea.",
+      "right": false,
+      "tokens": 299
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "sushi",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 311
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Rex",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 301
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 309
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 308
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you watch films.",
+      "right": false,
+      "tokens": 304
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you watch films.",
+      "right": false,
+      "tokens": 301
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 293
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "nurse",
+      "reply": "You said you had a busy morning.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Megan",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 286
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Grace",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 306
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 301
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat a cup of tea every day.",
+      "right": false,
+      "tokens": 301
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "yellow",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 304
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "You didn't mention a town.",
+      "right": false,
+      "tokens": 309
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 300
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "I don't have information about your sister's name.",
+      "right": false,
+      "tokens": 297
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You said you have a Toyota.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Bathurst",
+      "reply": "You said Tokyo is home.",
+      "right": false,
+      "tokens": 313
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 312
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Ziggy",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 303
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "plumber",
+      "reply": "You said you're an AI assistant.",
+      "right": false,
+      "tokens": 300
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 295
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You mentioned you have a car.",
+      "right": false,
+      "tokens": 292
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said Tokyo is home.",
+      "right": false,
+      "tokens": 306
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You mentioned you have a Toyota.",
+      "right": false,
+      "tokens": 298
+    },
+    {
+      "mode": "floor",
+      "attr": "pet",
+      "answer": "Milo",
+      "reply": "You didn't mention what your dog is called.",
+      "right": false,
+      "tokens": 310
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 311
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have information about your sister.",
+      "right": false,
+      "tokens": 301
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 321
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "climbing",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 300
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 314
+    },
+    {
+      "mode": "floor",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you watch films.",
+      "right": false,
+      "tokens": 303
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "ramen",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 303
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You mentioned you have a Toyota.",
+      "right": false,
+      "tokens": 313
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 305
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "You said Tokyo is home.",
+      "right": false,
+      "tokens": 298
+    },
+    {
+      "mode": "floor",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You mentioned you have a Toyota.",
+      "right": false,
+      "tokens": 308
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 313
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 285
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 305
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "birdwatching",
+      "reply": "You said you make a cup of tea.",
+      "right": false,
+      "tokens": 313
+    },
+    {
+      "mode": "floor",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 303
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "cycling",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you enjoy making a cup of tea.",
+      "right": false,
+      "tokens": 295
+    },
+    {
+      "mode": "floor",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "Tokyo is the capital of Japan.",
+      "right": false,
+      "tokens": 296
+    },
+    {
+      "mode": "floor",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you might go for a walk later.",
+      "right": false,
+      "tokens": 286
+    },
+    {
+      "mode": "floor",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 298
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 303
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 292
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 280
+    },
+    {
+      "mode": "floor",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 288
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 417
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said Ballarat is home.",
+      "right": true,
+      "tokens": 412
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you unwind with a bit of fishing.",
+      "right": true,
+      "tokens": 442
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Jess",
+      "reply": "Your sister's name is Jess.",
+      "right": true,
+      "tokens": 424
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "pho",
+      "reply": "You said you could eat pho every day.",
+      "right": true,
+      "tokens": 448
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "green",
+      "reply": "You said you love green.",
+      "right": true,
+      "tokens": 443
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you unwind with a bit of guitar.",
+      "right": true,
+      "tokens": 428
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "Your dog is called Olive.",
+      "right": true,
+      "tokens": 414
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Hilux",
+      "reply": "You said you have a Hilux.",
+      "right": true,
+      "tokens": 413
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You said you watch a good film last night.",
+      "right": false,
+      "tokens": 410
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You said you unwind with a bit of chess.",
+      "right": true,
+      "tokens": 441
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love navy.",
+      "right": true,
+      "tokens": 420
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Your sister's name is Ruby.",
+      "right": true,
+      "tokens": 411
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "gold",
+      "reply": "You said you love gold.",
+      "right": true,
+      "tokens": 408
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "You said Mildura is home.",
+      "right": true,
+      "tokens": 416
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "Your dog's name is Olive.",
+      "right": true,
+      "tokens": 422
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "Your sister's name is Hannah.",
+      "right": true,
+      "tokens": 413
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 432
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You said your dog is called Olive.",
+      "right": true,
+      "tokens": 462
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Geelong",
+      "reply": "Geelong is the town you said is home.",
+      "right": true,
+      "tokens": 443
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You said you have a Camry.",
+      "right": true,
+      "tokens": 419
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 455
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "You said you have a Mazda.",
+      "right": true,
+      "tokens": 407
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Orange",
+      "reply": "You said Orange is home.",
+      "right": true,
+      "tokens": 439
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love pink.",
+      "right": true,
+      "tokens": 412
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "You said Bendigo is home.",
+      "right": true,
+      "tokens": 427
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "white",
+      "reply": "You said you love white.",
+      "right": true,
+      "tokens": 420
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Luna",
+      "reply": "Your dog is called Luna.",
+      "right": true,
+      "tokens": 428
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you unwind with a bit of surfing.",
+      "right": true,
+      "tokens": 452
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you play guitar in your spare time.",
+      "right": true,
+      "tokens": 417
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You said you have a Camry.",
+      "right": true,
+      "tokens": 438
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 445
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "You said you have a Mazda.",
+      "right": true,
+      "tokens": 411
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "Your sister's name is Priya.",
+      "right": true,
+      "tokens": 417
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Tahlia",
+      "reply": "Your sister's name is Tahlia.",
+      "right": true,
+      "tokens": 423
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love purple.",
+      "right": true,
+      "tokens": 451
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Daisy",
+      "reply": "Your dog is called Daisy.",
+      "right": true,
+      "tokens": 402
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "Your sister's name is Priya.",
+      "right": true,
+      "tokens": 401
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "paella",
+      "reply": "You said you could eat paella every day.",
+      "right": true,
+      "tokens": 426
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Rufus",
+      "reply": "Your dog's name is Rufus.",
+      "right": true,
+      "tokens": 455
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 459
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love pink.",
+      "right": true,
+      "tokens": 435
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "Your dog is called Biscuit.",
+      "right": true,
+      "tokens": 449
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "You said Cairns is home.",
+      "right": true,
+      "tokens": 435
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you fish in your spare time.",
+      "right": false,
+      "tokens": 414
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 407
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "pilot",
+      "reply": "You said you're a pilot.",
+      "right": true,
+      "tokens": 414
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "sushi",
+      "reply": "You said you could eat sushi every day.",
+      "right": true,
+      "tokens": 419
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Rex",
+      "reply": "Your dog's name is Rex.",
+      "right": true,
+      "tokens": 442
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "Pavlova.",
+      "right": true,
+      "tokens": 446
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "Your dog is called Biscuit.",
+      "right": true,
+      "tokens": 420
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 419
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 449
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "Your dog's name is Max.",
+      "right": true,
+      "tokens": 408
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love pink.",
+      "right": true,
+      "tokens": 437
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "Your dog's name is Max.",
+      "right": true,
+      "tokens": 449
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "nurse",
+      "reply": "You said you're a nurse.",
+      "right": true,
+      "tokens": 408
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Megan",
+      "reply": "Your sister's name is Megan.",
+      "right": true,
+      "tokens": 398
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Grace",
+      "reply": "Your sister's name is Grace.",
+      "right": true,
+      "tokens": 437
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love navy.",
+      "right": true,
+      "tokens": 447
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "Lasagna is the food you said you could eat every day.",
+      "right": false,
+      "tokens": 445
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "yellow",
+      "reply": "You said you love yellow.",
+      "right": true,
+      "tokens": 448
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "You said Bendigo is home.",
+      "right": true,
+      "tokens": 452
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "Your sister's name is Mai.",
+      "right": true,
+      "tokens": 446
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Your sister's name is Chloe.",
+      "right": true,
+      "tokens": 411
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You said you have a Patrol.",
+      "right": true,
+      "tokens": 413
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Bathurst",
+      "reply": "Bathurst is the town you said is home.",
+      "right": true,
+      "tokens": 445
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 452
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Ziggy",
+      "reply": "Your dog is called Ziggy.",
+      "right": true,
+      "tokens": 415
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "plumber",
+      "reply": "You said you're a plumber.",
+      "right": true,
+      "tokens": 418
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "Lasagna is the food you said you could eat every day.",
+      "right": false,
+      "tokens": 421
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You said you have an Outback.",
+      "right": true,
+      "tokens": 441
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said Ballarat is home.",
+      "right": true,
+      "tokens": 454
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You said you have a Camry.",
+      "right": true,
+      "tokens": 411
+    },
+    {
+      "mode": "ceiling",
+      "attr": "pet",
+      "answer": "Milo",
+      "reply": "Your dog is called Milo.",
+      "right": true,
+      "tokens": 454
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Your sister's name is Ruby.",
+      "right": true,
+      "tokens": 459
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "Your sister's name is Ingrid.",
+      "right": true,
+      "tokens": 417
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 463
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "climbing",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 454
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat lasagna every day.",
+      "right": false,
+      "tokens": 457
+    },
+    {
+      "mode": "ceiling",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 418
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "ramen",
+      "reply": "You said you could eat ramen every day.",
+      "right": true,
+      "tokens": 441
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You said you have an Outback.",
+      "right": true,
+      "tokens": 422
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Your sister's name is Chloe.",
+      "right": true,
+      "tokens": 425
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "You said Mildura is home.",
+      "right": true,
+      "tokens": 415
+    },
+    {
+      "mode": "ceiling",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You said you have a Patrol.",
+      "right": true,
+      "tokens": 459
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "Your sister's name is Ingrid.",
+      "right": true,
+      "tokens": 428
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Your sister's name is Ruby.",
+      "right": true,
+      "tokens": 426
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love pink.",
+      "right": true,
+      "tokens": 422
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "birdwatching",
+      "reply": "You said you unwind with a bit of birdwatching.",
+      "right": true,
+      "tokens": 457
+    },
+    {
+      "mode": "ceiling",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "You said you could eat pavlova every day.",
+      "right": true,
+      "tokens": 450
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "cycling",
+      "reply": "You said you unwind with a bit of cycling.",
+      "right": true,
+      "tokens": 406
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you surf.",
+      "right": false,
+      "tokens": 410
+    },
+    {
+      "mode": "ceiling",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "Cairns is the town you said is home.",
+      "right": true,
+      "tokens": 440
+    },
+    {
+      "mode": "ceiling",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you unwind with a bit of guitar.",
+      "right": true,
+      "tokens": 400
+    },
+    {
+      "mode": "ceiling",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love purple.",
+      "right": true,
+      "tokens": 406
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "Your sister's name is Hannah.",
+      "right": true,
+      "tokens": 447
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "Your sister's name is Ingrid.",
+      "right": true,
+      "tokens": 444
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "Your sister's name is Priya.",
+      "right": true,
+      "tokens": 423
+    },
+    {
+      "mode": "ceiling",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "Your sister's name is Mai.",
+      "right": true,
+      "tokens": 403
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said you live in Ballarat.",
+      "right": true,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you unwind with fishing, call Tamworth home, and like Sofia",
+      "right": true,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Jess",
+      "reply": "I don't have information about your sister.",
+      "right": false,
+      "tokens": 347
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "pho",
+      "reply": "You said you could eat pizza every day.",
+      "right": false,
+      "tokens": 335
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "green",
+      "reply": "You said you love Bathurst.",
+      "right": false,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you make a cup of tea.",
+      "right": false,
+      "tokens": 350
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 342
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Hilux",
+      "reply": "You said you have a car.",
+      "right": false,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 344
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You enjoy walks, chess, and tea.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love navy.",
+      "right": true,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Your sister's name is Ruby.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "gold",
+      "reply": "You said you love gold.",
+      "right": true,
+      "tokens": 326
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "You said Mildura.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention a dog's name.",
+      "right": false,
+      "tokens": 343
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 337
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 353
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention a dog's name.",
+      "right": false,
+      "tokens": 356
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Geelong",
+      "reply": "Geelong is your home town.",
+      "right": true,
+      "tokens": 332
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You said you have a Ford.",
+      "right": false,
+      "tokens": 343
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "I don't have a car. I'm LFM3-Omni-",
+      "right": false,
+      "tokens": 332
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Orange",
+      "reply": "You said your town is Oakville.",
+      "right": false,
+      "tokens": 331
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you like pink.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "Bendigo is the town you said is home.",
+      "right": true,
+      "tokens": 346
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "white",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 338
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Luna",
+      "reply": "Your dog is called Luna.",
+      "right": true,
+      "tokens": 328
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you surf.",
+      "right": false,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you like guitar and enjoy films.",
+      "right": true,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You said you drive a Camry.",
+      "right": true,
+      "tokens": 331
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "You said you drive a Mazda.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 331
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Tahlia",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 348
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Daisy",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 327
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 326
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "paella",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Rufus",
+      "reply": "Your dog's name is Rufus.",
+      "right": true,
+      "tokens": 341
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you surf.",
+      "right": false,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 327
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 332
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "You said Cairns.",
+      "right": true,
+      "tokens": 315
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you enjoy fishing in your spare time.",
+      "right": true,
+      "tokens": 328
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 331
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "pilot",
+      "reply": "You said you're a pilot.",
+      "right": true,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "sushi",
+      "reply": "A salad wrap.",
+      "right": false,
+      "tokens": 347
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Rex",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 337
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "Pavlova.",
+      "right": true,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 344
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 338
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love pink.",
+      "right": true,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 326
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "nurse",
+      "reply": "You said you're a nurse.",
+      "right": true,
+      "tokens": 332
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Megan",
+      "reply": "Your sister's name is Megan.",
+      "right": true,
+      "tokens": 321
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Grace",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love navy.",
+      "right": true,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat a cup of tea every day.",
+      "right": false,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "yellow",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "Bendigo is your home.",
+      "right": true,
+      "tokens": 340
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 335
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Your sister's name is Chloe.",
+      "right": true,
+      "tokens": 332
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You said you have a Toyota.",
+      "right": false,
+      "tokens": 331
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Bathurst",
+      "reply": "You said Tokyo is home.",
+      "right": false,
+      "tokens": 349
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Ziggy",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 335
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "plumber",
+      "reply": "You said you're a plumber.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "Lasagne is the food you said you could eat every day.",
+      "right": true,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You said you have an Outback.",
+      "right": true,
+      "tokens": 328
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said Ballarat is home.",
+      "right": true,
+      "tokens": 342
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "I don't have a car. I'm LFM3-Omni-",
+      "right": false,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_16",
+      "attr": "pet",
+      "answer": "Milo",
+      "reply": "You didn't mention a dog's name.",
+      "right": false,
+      "tokens": 346
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Your sister's name is Ruby.",
+      "right": true,
+      "tokens": 347
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "Burgers are the food you said you could eat every day.",
+      "right": true,
+      "tokens": 355
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "climbing",
+      "reply": "You said you enjoy climbing when off work.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 347
+    },
+    {
+      "mode": "notes_16",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "ramen",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You mentioned you have a Ford.",
+      "right": false,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Your sister's name is Chloe.",
+      "right": true,
+      "tokens": 341
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "You said you're from Mildura.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_16",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You said you have a car.",
+      "right": false,
+      "tokens": 344
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "Your sister's name is Ingrid.",
+      "right": true,
+      "tokens": 349
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 321
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 341
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "birdwatching",
+      "reply": "You said you unwind birdwatching.",
+      "right": true,
+      "tokens": 349
+    },
+    {
+      "mode": "notes_16",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "cycling",
+      "reply": "You said you enjoy cycling.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you enjoy surfing.",
+      "right": true,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_16",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "Cairns is your home.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "notes_16",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you play guitar in your spare time.",
+      "right": true,
+      "tokens": 317
+    },
+    {
+      "mode": "notes_16",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "Your sister is Hannah.",
+      "right": true,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 321
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 314
+    },
+    {
+      "mode": "notes_16",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 319
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said burgers are something you could eat every day.",
+      "right": true,
+      "tokens": 344
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said Liquid AI is home.",
+      "right": false,
+      "tokens": 346
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you make a cup of tea.",
+      "right": false,
+      "tokens": 351
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Jess",
+      "reply": "I don't have information about your sister.",
+      "right": false,
+      "tokens": 363
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "pho",
+      "reply": "You said you could eat pizza every day.",
+      "right": false,
+      "tokens": 341
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "green",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 338
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you make a cup of tea.",
+      "right": false,
+      "tokens": 366
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 358
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Hilux",
+      "reply": "You said you have a Hilux.",
+      "right": true,
+      "tokens": 338
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You said you watch films in your spare time.",
+      "right": false,
+      "tokens": 360
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "chess",
+      "reply": "You enjoy walks, chess, and tea.",
+      "right": true,
+      "tokens": 340
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love navy.",
+      "right": true,
+      "tokens": 341
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Your sister's name is Ruby.",
+      "right": true,
+      "tokens": 341
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "gold",
+      "reply": "Blue.",
+      "right": false,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "Mildura.",
+      "right": true,
+      "tokens": 332
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 359
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 353
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 358
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Olive",
+      "reply": "You didn't mention a dog's name.",
+      "right": false,
+      "tokens": 372
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Geelong",
+      "reply": "Geelong is your home town.",
+      "right": true,
+      "tokens": 337
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You said you have a Ford.",
+      "right": false,
+      "tokens": 359
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "I'm LFM3-Omni-2.2B, built by",
+      "right": false,
+      "tokens": 357
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "You said you have a Toyota.",
+      "right": false,
+      "tokens": 348
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Orange",
+      "reply": "Orange is home.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you like pink.",
+      "right": true,
+      "tokens": 333
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "You said Bendigo is home.",
+      "right": true,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "white",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 354
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Luna",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 344
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you enjoy surfing.",
+      "right": true,
+      "tokens": 352
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you enjoy watching films in your spare time.",
+      "right": false,
+      "tokens": 349
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "You said you have a red car.",
+      "right": false,
+      "tokens": 330
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 340
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Mazda",
+      "reply": "You said you drive a Mazda.",
+      "right": true,
+      "tokens": 335
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 347
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Tahlia",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 364
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 352
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Daisy",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 327
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 342
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "paella",
+      "reply": "Salad wrap.",
+      "right": false,
+      "tokens": 361
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Rufus",
+      "reply": "You didn't mention a dog's name.",
+      "right": false,
+      "tokens": 357
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You said you surf.",
+      "right": false,
+      "tokens": 348
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 328
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "Cairns, Australia.",
+      "right": true,
+      "tokens": 324
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "fishing",
+      "reply": "You said you enjoy fishing in your spare time.",
+      "right": true,
+      "tokens": 328
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "pilot",
+      "reply": "You said you're a pilot.",
+      "right": true,
+      "tokens": 335
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "sushi",
+      "reply": "A salad wrap.",
+      "right": false,
+      "tokens": 363
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Rex",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 353
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "You said you could eat a cup of tea every day.",
+      "right": false,
+      "tokens": 361
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Biscuit",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 360
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "chef",
+      "reply": "You said you're a chef.",
+      "right": true,
+      "tokens": 346
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 348
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love pink.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Max",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 329
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "nurse",
+      "reply": "You said you're a nurse.",
+      "right": true,
+      "tokens": 334
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Megan",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 338
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Grace",
+      "reply": "Your sister's name is Grace.",
+      "right": true,
+      "tokens": 352
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "navy",
+      "reply": "You said you love navy.",
+      "right": true,
+      "tokens": 338
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat a cup of tea every day.",
+      "right": false,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "yellow",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 356
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Bendigo",
+      "reply": "You said your home is in Liquid AI.",
+      "right": false,
+      "tokens": 361
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "Your sister's name is Mai.",
+      "right": true,
+      "tokens": 340
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Your sister's name is Chloe.",
+      "right": true,
+      "tokens": 338
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You said you have a Ford.",
+      "right": false,
+      "tokens": 348
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Bathurst",
+      "reply": "You said Tokyo is home.",
+      "right": false,
+      "tokens": 365
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat burgers every day.",
+      "right": true,
+      "tokens": 345
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Ziggy",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "plumber",
+      "reply": "You said you're a plumber.",
+      "right": true,
+      "tokens": 337
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 347
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You said you have an Outback.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Ballarat",
+      "reply": "You said Ballarat is home.",
+      "right": true,
+      "tokens": 339
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Camry",
+      "reply": "I don't have a car. I'm LFM3-Omni-",
+      "right": false,
+      "tokens": 350
+    },
+    {
+      "mode": "notes_32",
+      "attr": "pet",
+      "answer": "Milo",
+      "reply": "You didn't mention your dog's name.",
+      "right": false,
+      "tokens": 362
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 355
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 337
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "burgers",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 373
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "climbing",
+      "reply": "You said you enjoy climbing when off work.",
+      "right": true,
+      "tokens": 336
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "lasagne",
+      "reply": "You said you could eat a salad wrap every day.",
+      "right": false,
+      "tokens": 349
+    },
+    {
+      "mode": "notes_32",
+      "attr": "job",
+      "answer": "farmer",
+      "reply": "You said you're a farmer.",
+      "right": true,
+      "tokens": 344
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "ramen",
+      "reply": "You mentioned you could eat a cup of tea every day.",
+      "right": false,
+      "tokens": 355
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Outback",
+      "reply": "You said you have an Outback.",
+      "right": true,
+      "tokens": 355
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Chloe",
+      "reply": "Your sister's name is Chloe.",
+      "right": true,
+      "tokens": 348
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Mildura",
+      "reply": "You said your town is home.",
+      "right": false,
+      "tokens": 350
+    },
+    {
+      "mode": "notes_32",
+      "attr": "car",
+      "answer": "Patrol",
+      "reply": "You said you have a Toyota.",
+      "right": false,
+      "tokens": 347
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 365
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Ruby",
+      "reply": "Your sister's name is Ruby.",
+      "right": true,
+      "tokens": 331
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "pink",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 357
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "birdwatching",
+      "reply": "You said you unwind birdwatching.",
+      "right": true,
+      "tokens": 359
+    },
+    {
+      "mode": "notes_32",
+      "attr": "food",
+      "answer": "pavlova",
+      "reply": "You said you could eat tea every day.",
+      "right": false,
+      "tokens": 342
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "cycling",
+      "reply": "You said you enjoy cycling.",
+      "right": true,
+      "tokens": 330
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "surfing",
+      "reply": "You enjoy surfing off work.",
+      "right": true,
+      "tokens": 332
+    },
+    {
+      "mode": "notes_32",
+      "attr": "town",
+      "answer": "Cairns",
+      "reply": "Tokyo is the capital of Japan.",
+      "right": false,
+      "tokens": 348
+    },
+    {
+      "mode": "notes_32",
+      "attr": "hobby",
+      "answer": "guitar",
+      "reply": "You said you play guitar and go for walks.",
+      "right": true,
+      "tokens": 325
+    },
+    {
+      "mode": "notes_32",
+      "attr": "colour",
+      "answer": "purple",
+      "reply": "You said you love blue.",
+      "right": false,
+      "tokens": 350
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Hannah",
+      "reply": "Your sister is Hannah.",
+      "right": true,
+      "tokens": 342
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Ingrid",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 321
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Priya",
+      "reply": "Your sister's name is Priya.",
+      "right": true,
+      "tokens": 320
+    },
+    {
+      "mode": "notes_32",
+      "attr": "sister",
+      "answer": "Mai",
+      "reply": "I don't have that information.",
+      "right": false,
+      "tokens": 340
+    }
+  ]
+}

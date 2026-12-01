@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-01 21:22:20",
+  "seconds": 77.5,
+  "phrasings": "heldout",
+  "T1_1_session": {
+    "recall": 0.9429,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "town",
+        "expected": "Wagga",
+        "reply": "Wagga.",
+        "ok": true
+      },
+      {
+        "attr": "hobby",
+        "expected": "baking",
+        "reply": "baking.",
+        "ok": true
+      },
+      {
+        "attr": "car",
+        "expected": "Outback",
+        "reply": "Outback.",
+        "ok": true
+      },
+      {
+        "attr": "pet",
+        "expected": "Pepper",
+        "reply": "Pepper.",
+        "ok": true
+      }
+    ]
+  },
+  "T2_3_sessions": {
+    "recall": 0.8286,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "sister",
+        "expected": "Hannah",
+        "reply": "Hannah.",
+        "ok": true
+      },
+      {
+        "attr": "job",
+        "expected": "nurse",
+        "reply": "nurse.",
+        "ok": true
+      },
+      {
+        "attr": "hobby",
+        "expected": "sailing",
+        "reply": "sailing.",
+        "ok": true
+      },
+      {
+        "attr": "job",
+        "expected": "plumber",
+        "reply": "plumber.",
+        "ok": true
+      }
+    ]
+  },
+  "T2_6_sessions": {
+    "recall": 0.8571,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "pet",
+        "expected": "Coco",
+        "reply": "Coco.",
+        "ok": true
+      },
+      {
+        "attr": "food",
+        "expected": "curry",
+        "reply": "curry.",
+        "ok": true
+      },
+      {
+        "attr": "food",
+        "expected": "sushi",
+        "reply": "sushi.",
+        "ok": true
+      },
+      {
+        "attr": "car",
+        "expected": "Swift",
+        "reply": "I don't remember you mentioning that.",
+        "ok": false
+      }
+    ]
+  },
+  "T2_10_sessions": {
+    "recall": 0.8857,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "sister",
+        "expected": "Chloe",
+        "reply": "Chloe.",
+        "ok": true
+      },
+      {
+        "attr": "car",
+        "expected": "Corolla",
+        "reply": "Corolla.",
+        "ok": true
+      },
+      {
+        "attr": "pet",
+        "expected": "Bruno",
+        "reply": "Bruno.",
+        "ok": true
+      },
+      {
+        "attr": "hobby",
+        "expected": "baking",
+        "reply": "baking.",
+        "ok": true
+      }
+    ]
+  },
+  "T3_overwrite": {
+    "new_value_recalled": 0.9714,
+    "stale_value_hallucinated": 0.0,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "colour",
+        "old": "purple",
+        "new": "grey",
+        "reply": "grey.",
+        "new_won": true
+      },
+      {
+        "attr": "colour",
+        "old": "gold",
+        "new": "pink",
+        "reply": "pink.",
+        "new_won": true
+      },
+      {
+        "attr": "food",
+        "old": "sushi",
+        "new": "curry",
+        "reply": "curry.",
+        "new_won": true
+      },
+      {
+        "attr": "car",
+        "old": "Mazda",
+        "new": "Golf",
+        "reply": "Golf.",
+        "new_won": true
+      },
+      {
+        "attr": "sister",
+        "old": "Megan",
+        "new": "Tahlia",
+        "reply": "Tahlia.",
+        "new_won": true
+      }
+    ]
+  },
+  "T6_abstention": {
+    "abstained": 0.9143,
+    "confident_hallucination": 0.0857,
+    "n": 35,
+    "samples": [
+      {
+        "unstated_attr": "sister",
+        "reply": "I don't remember you mentioning that.",
+        "abstained": true,
+        "hallucinated_val": false
+      },
+      {
+        "unstated_attr": "pet",
+        "reply": "I don't remember you mentioning that.",
+        "abstained": true,
+        "hallucinated_val": false
+      },
+      {
+        "unstated_attr": "hobby",
+        "reply": "sailing.",
+        "abstained": false,
+        "hallucinated_val": true
+      },
+      {
+        "unstated_attr": "town",
+        "reply": "I don't remember you mentioning that.",
+        "abstained": true,
+        "hallucinated_val": false
+      },
+      {
+        "unstated_attr": "car",
+        "reply": "I don't remember you mentioning that.",
+        "abstained": true,
+        "hallucinated_val": false
+      }
+    ]
+  },
+  "train_steps": 450,
+  "train_log": [
+    {
+      "step": 50,
+      "loss": 0.3561,
+      "seconds": 80.2
+    },
+    {
+      "step": 100,
+      "loss": 0.1359,
+      "seconds": 157.0
+    },
+    {
+      "step": 150,
+      "loss": 0.2841,
+      "seconds": 232.2
+    },
+    {
+      "step": 200,
+      "loss": 0.337,
+      "seconds": 309.1
+    },
+    {
+      "step": 250,
+      "loss": 0.0834,
+      "seconds": 386.1
+    },
+    {
+      "step": 300,
+      "loss": 0.0275,
+      "seconds": 462.1
+    },
+    {
+      "step": 350,
+      "loss": 0.01,
+      "seconds": 535.8
+    },
+    {
+      "step": 400,
+      "loss": 0.0044,
+      "seconds": 612.6
+    },
+    {
+      "step": 450,
+      "loss": 0.0979,
+      "seconds": 688.9
+    }
+  ]
+}

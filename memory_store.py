@@ -49,7 +49,11 @@ class PersistentHeldMemory:
     def __init__(self, lm, weights_path: Path | None = None, store_dir: Path = STORE_DIR):
         self.lm = lm
         self.store_dir = Path(store_dir)
-        self.weights_path = Path(weights_path) if weights_path else (PARTS / "held_state_question.safetensors")
+        if weights_path:
+            self.weights_path = Path(weights_path)
+        else:
+            v2 = PARTS / "held_state_v2.safetensors"
+            self.weights_path = v2 if v2.exists() else (PARTS / "held_state_question.safetensors")
         if not self.weights_path.exists():
             raise FileNotFoundError(f"Trained held-state weights not found: {self.weights_path}")
 

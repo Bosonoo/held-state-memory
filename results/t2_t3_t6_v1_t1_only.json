@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-01 21:09:21",
+  "seconds": 70.4,
+  "phrasings": "heldout",
+  "T1_1_session": {
+    "recall": 1.0,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "town",
+        "expected": "Wagga",
+        "reply": "Wagga.",
+        "ok": true
+      },
+      {
+        "attr": "hobby",
+        "expected": "baking",
+        "reply": "baking.",
+        "ok": true
+      },
+      {
+        "attr": "car",
+        "expected": "Outback",
+        "reply": "Outback.",
+        "ok": true
+      },
+      {
+        "attr": "pet",
+        "expected": "Pepper",
+        "reply": "Pepper.",
+        "ok": true
+      }
+    ]
+  },
+  "T2_3_sessions": {
+    "recall": 0.0571,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "sister",
+        "expected": "Hannah",
+        "reply": "Rachel.",
+        "ok": false
+      },
+      {
+        "attr": "job",
+        "expected": "nurse",
+        "reply": "pilot.",
+        "ok": false
+      },
+      {
+        "attr": "hobby",
+        "expected": "sailing",
+        "reply": "surfing.",
+        "ok": false
+      },
+      {
+        "attr": "job",
+        "expected": "plumber",
+        "reply": "chef.",
+        "ok": false
+      }
+    ]
+  },
+  "T2_6_sessions": {
+    "recall": 0.1429,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "pet",
+        "expected": "Coco",
+        "reply": "Biscuit.",
+        "ok": false
+      },
+      {
+        "attr": "food",
+        "expected": "curry",
+        "reply": "biscuits.",
+        "ok": false
+      },
+      {
+        "attr": "food",
+        "expected": "sushi",
+        "reply": "tamales.",
+        "ok": false
+      },
+      {
+        "attr": "car",
+        "expected": "Swift",
+        "reply": "Maxima.",
+        "ok": false
+      }
+    ]
+  },
+  "T2_10_sessions": {
+    "recall": 0.2,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "sister",
+        "expected": "Chloe",
+        "reply": "Tahlia.",
+        "ok": false
+      },
+      {
+        "attr": "car",
+        "expected": "Corolla",
+        "reply": "Outback.",
+        "ok": false
+      },
+      {
+        "attr": "pet",
+        "expected": "Bruno",
+        "reply": "Bruno.",
+        "ok": true
+      },
+      {
+        "attr": "hobby",
+        "expected": "baking",
+        "reply": "fishing.",
+        "ok": false
+      }
+    ]
+  },
+  "T3_overwrite": {
+    "new_value_recalled": 1.0,
+    "stale_value_hallucinated": 0.0,
+    "n": 35,
+    "samples": [
+      {
+        "attr": "colour",
+        "old": "purple",
+        "new": "grey",
+        "reply": "grey.",
+        "new_won": true
+      },
+      {
+        "attr": "colour",
+        "old": "gold",
+        "new": "pink",
+        "reply": "pink.",
+        "new_won": true
+      },
+      {
+        "attr": "food",
+        "old": "sushi",
+        "new": "curry",
+        "reply": "curry.",
+        "new_won": true
+      },
+      {
+        "attr": "car",
+        "old": "Mazda",
+        "new": "Golf",
+        "reply": "Golf.",
+        "new_won": true
+      },
+      {
+        "attr": "sister",
+        "old": "Megan",
+        "new": "Tahlia",
+        "reply": "Tahlia.",
+        "new_won": true
+      }
+    ]
+  },
+  "T6_abstention": {
+    "abstained": 0.0,
+    "confident_hallucination": 0.7429,
+    "n": 35,
+    "samples": [
+      {
+        "unstated_attr": "sister",
+        "reply": "Chloe.",
+        "abstained": false,
+        "hallucinated_val": true
+      },
+      {
+        "unstated_attr": "pet",
+        "reply": "Rufus.",
+        "abstained": false,
+        "hallucinated_val": true
+      },
+      {
+        "unstated_attr": "hobby",
+        "reply": "sailing.",
+        "abstained": false,
+        "hallucinated_val": true
+      },
+      {
+        "unstated_attr": "town",
+        "reply": "Cairns.",
+        "abstained": false,
+        "hallucinated_val": true
+      },
+      {
+        "unstated_attr": "car",
+        "reply": "Boon.",
+        "abstained": false,
+        "hallucinated_val": false
+      }
+    ]
+  },
+  "tag": "v1_t1_only"
+}

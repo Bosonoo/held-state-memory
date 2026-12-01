@@ -1,0 +1,17 @@
+# Model weights & checkpoints (NOT included in this repo)
+models/
+parts/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Virtual environments, caches, and logs
+.venv/
+**/__pycache__/
+*.py[cod]
+logs/
+memory_state/
+*.tmp
+*.lock

@@ -6,97 +6,121 @@ Instead of storing chat transcripts or stuffing growing text summaries into prom
 
 > **Base Model Notice (Not Included):** No pretrained model weights or third-party checkpoints are included in this repository. All experiments were tested locally and offline using **Liquid AI's `LFM3-Omni-2B`** (downloaded separately under the [LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM3-Omni-2B)), kept 100% frozen.
 >
-> **Evidence Ledger:** Every number below links to its committed file and is indexed in **[EVIDENCE.md](EVIDENCE.md)**.
+> **Evidence Ledger:** Every number below links directly to its committed result file (including git commit, command, seed, package versions, checkpoint SHA-256, and per-episode rows) and is indexed in **[EVIDENCE.md](EVIDENCE.md)**.
+>
+> **Standalone Clean-Clone Verified:** Cloned fresh from GitHub at `654f27e` and verified end-to-end with both `LFM3_MODEL_DIR` and `--model-dir` ([results/clean_clone_quickstart.json](results/clean_clone_quickstart.json)).
 
 ---
 
-## Preliminary Results (V1 & V2 Prototype Arena)
+## Key Scientific Finding (Hardened Evaluation)
 
-### 1. T1 & T5 Benchmark (`100` Episodes Over `16` Held-Out Statement + `8` Question Templates)
+Hardened testing (`n = 200` episodes/test, exact-answer matching, strict any-invented-value hallucination scoring, 95% Wilson CIs) separated what the current linear `HeldState` architecture **can** do from where it **fails**:
 
-After wiping the Session 1 transcript completely and inserting ~317 tokens of intervening small talk (past `LFM3-Omni-2B`'s 256-token sliding window), 16 held-state memory slots placed before the turn (`place=question`, trained with a 2-stage schedule: **`600` steps @ `lr=5e-4`**, then resumed **`+900` steps @ `lr=3e-4`** = **`1,500` cumulative steps**) outperformed the full-transcript ceiling and same-budget text notes ([results/t1_t5_summary.json](results/t1_t5_summary.json), full episode rows in [results/t1_t5_question_episodes.json](results/t1_t5_question_episodes.json) and [results/t1_t5_start_episodes.json](results/t1_t5_start_episodes.json)):
+1. **Strong closed-set multi-session memory on seen training values:** On the 8 core attributes (`12` values/attr seen during training), converged **V2** achieves **`200/200` (`100.0%`)** exact match at 1 session, **`197/200` (`98.5%`)** exact match across **6 sessions with a real fact in every intervening session**, and **`173/200` (`86.5%`)** strict abstention on unstated facts ([eval_v2_converged_8attr.json](results/hardened/eval_v2_converged_8attr.json)).
+2. **Severe collapse on unseen answer values (open-vocabulary failure):** Testing the exact same converged V2 checkpoint on **never-seen values** of those same 8 attributes (e.g., `Bramble`, `Hobart`, `dentist`, `crimson`) drops exact recall from `100.0%` → **`14/200` (`7.0%`)** at 1 session and from `98.5%` → **`4/200` (`2.0%`)** at 6 sessions ([eval_v2_converged_8attr.json](results/hardened/eval_v2_converged_8attr.json)). Meanwhile, the **Full-Transcript Ceiling** on unseen values achieves **`197/200` (`98.5%`)** at `h1` down to **`184/200` (`92.0%`)** at `h12` (`word_match`, [baselines_multisession.json](results/hardened/baselines_multisession.json)).
+3. **Same-type distractor vulnerability:** Mentioning another person's fact of the same type (e.g., *"My neighbour's dog is called Rex"*) in Session 2 drops converged V2 exact recall on seen values to **`117/200` (`58.5%`)**, confusing the distractor **`79/200` (`39.5%`)** of the time ([eval_v2_converged_8attr.json](results/hardened/eval_v2_converged_8attr.json)).
+4. **From-scratch 32-attribute optimization collapse with 25% abstention:** Training `HeldState` from scratch for `800` steps across **3 independent seeds (`42, 43, 44`)** jointly on 32 attributes (`192` train values) + 25% abstention collapsed into an abstention/attribute-prior local minimum: **`0/600` (`0.0%`)** unseen exact across horizons `1, 3, 5, 8, 12`, **`1/600` (`0.2%`)** at 8 facts, **`0/600`** at 16/24/32 facts, **`0/600`** same-type distractors, **`0/600`** unseen `T3`, and **`366/600` (`61.0%`)** strict abstention ([hardened_summary_3seeds.json](results/hardened/hardened_summary_3seeds.json)); a seen-value diagnostic on `s42` also scored only **`1/60` (`1.7%`)** at `h1` and **`3/60` (`5.0%`)** at `h3` ([diag_seen_values_s42.json](results/hardened/diag_seen_values_s42.json)).
 
-| Arm | Recall (`k/n`, `100` Episodes; `16` Held-Out Statement + `8` Question Templates) | vs. Full-Transcript Ceiling | Stored Transcript |
+**Takeaway:** A small linear reader/writer (`~8.4M` params) trained on `12` fixed values per attribute acts primarily as a **closed-set slot classifier** rather than a general open-vocabulary copy memory. Making held-state memory genuinely useful in open-domain chat requires training over large open-vocabulary distributions (not fixed 6–12 value lists) and curriculum scheduling so abstention loss does not dominate early training.
+
+---
+
+## 1. Hardened Audit of Converged V2 (`n = 200` / Test, Exact Match, 95% Wilson CIs)
+
+Evaluated on the 8 core attributes (`16` held-out statement + `8` held-out question templates) with strict exact normalized answer matching (no substring matching) and strict any-invented-value hallucination scoring ([results/hardened/eval_v2_converged_8attr.json](results/hardened/eval_v2_converged_8attr.json)):
+
+| Hardened Test (`n = 200`, Held-Out Templates, Converged `held_state_v2`) | Exact `k/n` | Rate | 95% Wilson CI |
+|---|---:|---:|---|
+| **Seen values — 1 session** (`seen_h1`) | `200/200` | **100.0%** | `[98.1%, 100.0%]` |
+| **Seen values — 6 sessions, real fact EVERY session** (`seen_h6`) | `197/200` | **98.5%** | `[95.7%, 99.5%]` |
+| **UNSEEN values — 1 session** (`0%` train overlap, `unseen_h1`) | `14/200` | **7.0%** | `[4.2%, 11.4%]` |
+| **UNSEEN values — 6 sessions, real fact EVERY session** (`unseen_h6`) | `4/200` | **2.0%** | `[0.8%, 5.0%]` |
+| **Same-type distractor (seen values)** — user fact recalled | `117/200` | **58.5%** | `[51.6%, 65.1%]` |
+| **Same-type distractor (seen values)** — distractor confused | `79/200` | **39.5%** | `[33.0%, 46.4%]` |
+| **Strict T6 abstention** — clean abstention | `173/200` | **86.5%** | `[81.1%, 90.6%]` |
+| **Strict T6 hallucination** — **ANY invented value** | `27/200` | **13.5%** | `[9.5%, 18.9%]` |
+
+---
+
+## 2. Frozen 3-Seed Hardened 32-Attribute Suite & Multi-Session Baselines
+
+Code and settings frozen at commit `654f27e` before evaluation. Three independent seeds (`42, 43, 44`) trained from random initialization for `800` steps on `32` attributes (`6` train values/attr, `1–5` session horizon with real facts in every session) and evaluated once (`n = 200` episodes/test/seed = `600` pooled) on **strictly unseen values (`4`/attr, `0%` train overlap)** and held-out templates (`64` statement + `32` question templates) ([hardened_summary_3seeds.json](results/hardened/hardened_summary_3seeds.json), [baselines_multisession.json](results/hardened/baselines_multisession.json)):
+
+### Multi-Session Horizon (`1, 3, 5` In-Dist vs. `8, 12` Beyond-Training; Real Fact Every Session; Unseen Values)
+
+| Arm (Scoring) | `h = 1` | `h = 3` | `h = 5` *(max train)* | `h = 8` *(beyond train)* | `h = 12` *(>2× train)* |
+|---|---|---|---|---|---|
+| **Floor — no memory** (exact / word) | `0/200` (`0.0%`, `[0.0, 1.9]`) | `0/200` (`0.0%`) | `0/200` (`0.0%`) | `0/200` (`0.0%`) | `0/200` (`0.0%`) |
+| **Rolling notes, 16-tok budget** (`word_match` / `exact`) | `8/200` (`4.0%`, `[2.0, 7.7]`) / `0/200` | `7/200` (`3.5%`, `[1.7, 7.1]`) / `0/200` | `7/200` (`3.5%`) / `0/200` | `7/200` (`3.5%`) / `0/200` | `7/200` (`3.5%`) / `0/200` |
+| **Full-transcript ceiling** (`word_match` / `exact`) | `197/200` (`98.5%`, `[95.7, 99.5]`) / `1/200` | `195/200` (`97.5%`, `[94.3, 98.9]`) / `1/200` | `190/200` (`95.0%`, `[91.0, 97.3]`) / `4/200` | `188/200` (`94.0%`, `[89.8, 96.5]`) / `2/200` | `184/200` (`92.0%`, `[87.4, 95.0]`) / `2/200` |
+| **Held-State 32-attr from scratch (3 seeds pooled, exact)** | `0/600` (`0.0%`, `[0.0, 0.6]`) | `0/600` (`0.0%`, `[0.0, 0.6]`) | `0/600` (`0.0%`, `[0.0, 0.6]`) | `0/600` (`0.0%`, `[0.0, 0.6]`) | `0/600` (`0.0%`, `[0.0, 0.6]`) |
+
+*(Note: Stock `LFM3-Omni-2B` replies in full sentences on `full_transcript_ceiling` and `rolling_notes_16`, so whole-word `\b...\b` match is reported alongside bare exact match. On `rolling_notes_16`, LFM3 spent most of the 16-token budget on header boilerplate like `"User's personal facts:"`.)*
+
+### Capacity Curve (`8, 16, 24, 32` Facts into `16` Slots), Age Curve, Distractors, T3 & T6 (3 Seeds Pooled, `n = 600`)
+
+| Hardened Test (`benchmark_hardened.py`, 3 Seeds Pooled, Unseen Values) | Pooled `k/n` | Rate | 95% Wilson CI | Per-Seed Rates (`s42 / s43 / s44`) |
+|---|---:|---:|---|---|
+| **Recall by session age `0..11` at `h = 12`** | `0/48..0/51` at every age | `0.0%` | `[0.0%, 7.4%]` | `0.0% / 0.0% / 0.0%` |
+| **Capacity curve: `8` facts** (`0.5×` slots) | `1/600` | `0.2%` | `[0.0%, 0.9%]` | `0.0% / 0.5% / 0.0%` |
+| **Capacity curve: `16 / 24 / 32` facts** (`1× / 1.5× / 2×` slots) | `0/600` each | `0.0%` | `[0.0%, 0.6%]` | `0.0% / 0.0% / 0.0%` |
+| **Same-type distractors (unseen)** — exact / confused | `0/600` / `0/600` | `0.0%` / `0.0%` | `[0.0%, 0.6%]` | `0.0% / 0.0% / 0.0%` |
+| **T3 fact overwrite (unseen)** — new exact / stale bleed | `0/600` / `0/600` | `0.0%` / `0.0%` | `[0.0%, 0.6%]` | `0.0% / 0.0% / 0.0%` |
+| **T6 strict abstention** — clean abstention | `366/600` | `61.0%` | `[57.0%, 64.8%]` | `82.5% / 36.5% / 64.0%` |
+| **T6 strict hallucination** — **ANY invented value** | `234/600` | `39.0%` | `[35.2%, 43.0%]` | `17.5% / 63.5% / 36.0%` |
+
+---
+
+## 3. Historical V1 & V2 Prototype Results (Closed-Set 8 Attributes, Seen Values)
+
+Kept for full transparency alongside the hardened findings above:
+
+### T1 & T5 (`100` Episodes Over `16` Held-Out Statement + `8` Question Templates, Seen Values, Substring Match)
+2-stage schedule for `place=question`: `600` steps @ `lr=5e-4`, then resumed `+900` steps @ `lr=3e-4` (`1,500` cumulative) ([t1_t5_summary.json](results/t1_t5_summary.json), [t1_t5_question_episodes.json](results/t1_t5_question_episodes.json), [t1_t5_start_episodes.json](results/t1_t5_start_episodes.json)):
+
+| Arm | Recall (`k/n`) | vs. Full-Transcript Ceiling | Stored Transcript |
 |---|---:|---:|---|
 | Floor (no memory) | `0/100` (`0.0%`) | — | None |
 | Text notes (32-word budget, `notes_32`) | `41/100` (`41.0%`) | 44.6% | Text summary |
 | Text notes (16-word budget, `notes_16`) | `49/100` (`49.0%`) | 53.3% | Text summary |
 | Full-transcript ceiling (Session 1 in prompt) | `92/100` (`92.0%`) | 100.0% | Full chat log |
-| Held-State 16 slots, once at start (`place=start`, `600` steps) | `41/100` (`41.0%`) | 44.6% | **None (128 KB)** |
-| Held-State 16 slots, before turn (`place=question`, Stage 1: `600` steps) | `64/100` (`64.0%`) | 69.6% | **None (128 KB)** |
-| **Held-State 16 slots, before turn (`place=question`, `600 + 900 = 1,500` cumulative steps)** | **`99/100` (`99.0%`)** | **107.6%** | **None (128 KB)** |
+| Held-State 16 slots, `place=start` (`600` steps) | `41/100` (`41.0%`) | 44.6% | None (128 KB) |
+| Held-State 16 slots, `place=question` (Stage 1: `600` steps) | `64/100` (`64.0%`) | 69.6% | None (128 KB) |
+| Held-State 16 slots, `place=question` (`600 + 900 = 1,500` cumulative) | `99/100` (`99.0%`) | 107.6% | None (128 KB) |
 
-**Why placement matters on hybrid architectures:** `LFM3-Omni-2B` has only 6 full-attention layers mixed with 5 sliding-window (256-token) and 13 short-convolution layers. Placing memory vectors right before the user's question (`place=question`) keeps them inside every sliding-window and short-conv layer's receptive field without modifying a single base model weight.
-
----
-
-### 2. Multi-Session Retention (`T2`), Fact Overwrites (`T3`), and Abstention (`T6`) — Preliminary (`n = 35`, 1 Seed)
-
-Evaluating V1 (trained only on single-session `T1`) zero-shot exposed catastrophic multi-session forgetting (`2/35 = 5.7%` at 3 sessions) and confident hallucination on unstated facts (`0/35 = 0.0%` abstained). Fine-tuning **V2** for `450` steps (initialized from V1, sampling **`1–6` sessions** during training) produced the following preliminary results ([results/t2_t3_t6_v1_t1_only.json](results/t2_t3_t6_v1_t1_only.json), [results/t2_t3_t6_v2.json](results/t2_t3_t6_v2.json)):
-
-| Preliminary Arena Test (`n = 35`, `1` Seed, Held-Out Templates, Wiped Contexts) | V1 (T1-Only) | V2 (`450` Steps, Train Horizon `1–6` Sessions) |
-|---|---:|---:|
-| **T1 — Single-Session Recall** | `35/35` (`100.0%`) | `33/35` (`94.3%`) |
-| **T2 — 3 Wiped Sessions** *(in-distribution horizon)* | `2/35` (`5.7%`) | `29/35` (`82.9%`) |
-| **T2 — 6 Wiped Sessions** *(in-distribution horizon)* | `5/35` (`14.3%`) | `30/35` (`85.7%`) |
-| **T2 — 10 Wiped Sessions** *(note: sessions 7–10 had small talk only, no new facts)* | `7/35` (`20.0%`) | `31/35` (`88.6%`) |
-| **T3 — Fact Overwrite (new recalled / stale bleed)** | `35/35` (`100.0%`) / `0/35` (`0.0%`) | `34/35` (`97.1%`) / `0/35` (`0.0%`) |
-| **T6 — Abstention on Unstated Facts** | `0/35` (`0.0%`) | `32/35` (`91.4%`) |
-| **T6 — Known-List Value Hallucination** *(see caveats below)* | `26/35` (`74.3%`) | `3/35` (`8.6%`) |
-
-### Important Caveats & Hardened Benchmark Roadmap (Queued Next)
-An outside code & evidence review identified the following limitations in the preliminary V1/V2 numbers above, which will be addressed in the upcoming hardened benchmark run:
-1. **Values seen during training:** V1 and V2 trained and tested on the same 12 values per attribute; a strict disjoint **unseen answer values** split is needed.
-2. **Intervening sessions 7–10 were small talk only:** `arena_t2_t3_t6.py` ran out of attributes after 6 intervening sessions, so sessions 7–10 added no new facts. Next: a real fact in **every** intervening session, recall broken down by session age, and horizons truly beyond training.
-3. **Capacity curve & same-type distractors:** Not yet tested beyond `8` attributes (`16` slots); next: `8, 16, 24, 32` facts capacity curve + same-type distractor facts.
-4. **Multi-session baselines:** Rolling same-budget text notes and full-transcript ceiling are not yet run on the multi-session tests.
-5. **Statistical rigor & stricter scoring:** Preliminary V2 used `n = 35`, 1 seed, substring matching, and list-only hallucination checking (missing invented out-of-list values like `"Boon."`). Next: **>= 200 episodes/test, >= 3 independent seeds, 95% Wilson intervals, exact-answer matching, and any-invented-value hallucination scoring**.
+### Preliminary V1 vs. V2 Arena (`n = 35`, 1 Seed, Train Horizon `1–6` Sessions, Seen Values)
+([t2_t3_t6_v1_t1_only.json](results/t2_t3_t6_v1_t1_only.json), [t2_t3_t6_v2.json](results/t2_t3_t6_v2.json)):
+- **V1 (T1-only):** T1 `35/35` (`100.0%`), T2(3) `2/35` (`5.7%`), T2(6) `5/35` (`14.3%`), T2(10) `7/35` (`20.0%`), T3 new `35/35` (`100.0%`) / stale `0/35`, T6 abstain `0/35` (`0.0%`) / list-only halluc `26/35` (`74.3%`, missed out-of-list `"Boon."`).
+- **V2 (`450` steps, initialized from V1, train horizon `1–6`):** T1 `33/35` (`94.3%`), T2(3) `29/35` (`82.9%`), T2(6) `30/35` (`85.7%`, in-distribution), T2(10) `31/35` (`88.6%`, sessions 7–10 were small talk only), T3 new `34/35` (`97.1%`) / stale `0/35`, T6 abstain `32/35` (`91.4%`) / list-only halluc `3/35` (`8.6%`).
 
 ---
 
-## Repository Layout
+## Repository Layout & Quick Start (Standalone)
 
 ```text
-attach.py                        Minimal frozen-backbone accessor (no base weights edited)
-lfm3_core.py                     Standalone offline LFM3-Omni-2B loader (supports --model-dir & LFM3_MODEL_DIR)
-held_state.py                    Core HeldState module (reader, writer, per-slot gate) + T1/T5 benchmark
-memory_store.py                  Crash-proof, versioned atomic state persistence (write .tmp -> fsync -> replace)
-arena_t2_t3_t6.py                Preliminary T2/T3/T6 benchmark & V2 trainer
+attach.py                        Frozen-backbone accessor
+lfm3_core.py                     Standalone offline LFM3-Omni-2B loader (--model-dir / LFM3_MODEL_DIR)
+held_state.py                    HeldState module (reader, writer, per-slot gate) + T1/T5 benchmark
+memory_store.py                  Crash-proof, versioned atomic state persistence (.tmp -> fsync -> replace)
+arena_t2_t3_t6.py                Preliminary 8-attribute T2/T3/T6 trainer & evaluator
+benchmark_hardened.py            Hardened 32-attribute multi-seed benchmark (disjoint values, exact scoring, Wilson CIs)
 requirements.txt                 Standalone Python dependencies
-EVIDENCE.md                      Claim -> command -> result file -> exact value ledger
-results/
-  t1_t5_summary.json             T1 & T5 benchmark summary (n=100 episodes)
-  t1_t5_question_episodes.json   Full 100-episode per-row log (place=question, 1,500 cumulative steps)
-  t1_t5_start_episodes.json      Full 100-episode per-row log (place=start, 600 steps)
-  t2_t3_t6_v1_t1_only.json       V1 zero-shot preliminary results (n=35)
-  t2_t3_t6_v2.json               V2 preliminary results (n=35)
+EVIDENCE.md                      Complete claim -> command -> file -> value -> verdict table
+results/                         All committed summaries, episode logs, clean-clone proof & hardened 3-seed runs
 LICENSE                          GNU Affero General Public License v3.0 (AGPL-3.0)
 ```
-
-Related hardware/embodied AI repository: **[Bosonoo/hybrid-circuit-ai](https://github.com/Bosonoo/hybrid-circuit-ai)**.
-
----
-
-## Quick Start (Standalone Clone)
 
 ```bash
 git clone https://github.com/Bosonoo/held-state-memory.git
 cd held-state-memory
 pip install -r requirements.txt
-```
 
-Download `LiquidAI/LFM3-Omni-2B` separately, then set `LFM3_MODEL_DIR` or pass `--model-dir`:
+# Point to your local LFM3-Omni-2B download:
+export LFM3_MODEL_DIR=/path/to/LFM3-Omni-2B
 
-```bash
-# Linux/macOS: export LFM3_MODEL_DIR=/path/to/LFM3-Omni-2B
-# Windows PS:  $env:LFM3_MODEL_DIR = "C:\path\to\LFM3-Omni-2B"
-
-# 2-stage T1/T5 schedule (600 + 900 = 1,500 cumulative steps)
-python held_state.py train --place question --steps 600 --lr 5e-4 --model-dir "$LFM3_MODEL_DIR"
-python held_state.py train --place question --resume --steps 900 --lr 3e-4 --model-dir "$LFM3_MODEL_DIR"
-python held_state.py test --place question --phrasings heldout --n 100 --model-dir "$LFM3_MODEL_DIR"
-
-# Preliminary T2 / T3 / T6 evaluation & V2 training
-python arena_t2_t3_t6.py eval --weights parts/held_state_question.safetensors --tag v1_t1_only --n 35 --model-dir "$LFM3_MODEL_DIR"
-python arena_t2_t3_t6.py train --init parts/held_state_question.safetensors --steps 450 --lr 3e-4 --n 35 --model-dir "$LFM3_MODEL_DIR"
+# Reproduce hardened 3-seed benchmark:
+python benchmark_hardened.py train --seed 42 --steps 800 --model-dir "$LFM3_MODEL_DIR"
+python benchmark_hardened.py baselines --n 200 --model-dir "$LFM3_MODEL_DIR"
+python benchmark_hardened.py eval --weights parts/hardened_s42.safetensors --seed-tag s42 --n 200 --model-dir "$LFM3_MODEL_DIR"
+python benchmark_hardened.py aggregate
 ```

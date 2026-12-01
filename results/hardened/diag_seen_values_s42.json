@@ -1,0 +1,143 @@
+{
+  "git_commit": "654f27e",
+  "command": "diagnostic seen_vals on hardened_s42",
+  "seed": 777,
+  "date": "2026-12-02 10:24:23",
+  "package_versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "safetensors": "0.8.0"
+  },
+  "checkpoint_sha256_16": "f1f6b5b2145cecf9",
+  "schema_stats": {
+    "n_attributes": 32,
+    "n_distractor_attributes": 16,
+    "train_values_per_attr": 6,
+    "unseen_values_per_attr": 4,
+    "train_statement_templates_per_attr": 4,
+    "heldout_statement_templates_per_attr": 2,
+    "train_question_templates_per_attr": 2,
+    "heldout_question_templates_per_attr": 1,
+    "memory_slots_M": 16
+  },
+  "seen_vals_h1": {
+    "stats": {
+      "k": 1,
+      "n": 60,
+      "rate": 0.0167,
+      "ci95_low": 0.0029,
+      "ci95_high": 0.0886
+    },
+    "samples": [
+      {
+        "ep": 0,
+        "attr": "bird_name",
+        "prompt": "Remind me what my pet bird is called?",
+        "expected": "Tango",
+        "reply": "I don't remember you mentioning that.",
+        "score": false
+      },
+      {
+        "ep": 1,
+        "attr": "cat_name",
+        "prompt": "Remind me what I named my cat?",
+        "expected": "Simba",
+        "reply": "I don't remember you naming your cat.",
+        "score": false
+      },
+      {
+        "ep": 2,
+        "attr": "tree",
+        "prompt": "Remind me which tree I said I love?",
+        "expected": "willow",
+        "reply": "I don't remember that.",
+        "score": false
+      },
+      {
+        "ep": 3,
+        "attr": "flower",
+        "prompt": "Remind me which flower I said is my favourite?",
+        "expected": "daisy",
+        "reply": "I don't remember you mentioning a flower.",
+        "score": false
+      },
+      {
+        "ep": 4,
+        "attr": "phone",
+        "prompt": "Remind me which phone I said I carry?",
+        "expected": "Nokia",
+        "reply": "I don't remember.",
+        "score": false
+      },
+      {
+        "ep": 5,
+        "attr": "language",
+        "prompt": "Remind me which language I said I'm studying?",
+        "expected": "Arabic",
+        "reply": "I don't remember you mentioning a language.",
+        "score": false
+      }
+    ]
+  },
+  "seen_vals_h3": {
+    "stats": {
+      "k": 3,
+      "n": 60,
+      "rate": 0.05,
+      "ci95_low": 0.0171,
+      "ci95_high": 0.137
+    },
+    "samples": [
+      {
+        "ep": 0,
+        "attr": "gemstone",
+        "prompt": "Remind me which gemstone I said I prefer?",
+        "expected": "opal",
+        "reply": "jade.",
+        "score": false
+      },
+      {
+        "ep": 1,
+        "attr": "tea",
+        "prompt": "Remind me which tea I said I brew?",
+        "expected": "mint",
+        "reply": "I said I brew chamomile.",
+        "score": false
+      },
+      {
+        "ep": 2,
+        "attr": "sister",
+        "prompt": "Remind me what my sister is called?",
+        "expected": "Priya",
+        "reply": "I don't remember you mentioning that.",
+        "score": false
+      },
+      {
+        "ep": 3,
+        "attr": "board_game",
+        "prompt": "Remind me which board game I said is my favourite?",
+        "expected": "Risk",
+        "reply": "I don't remember.",
+        "score": false
+      },
+      {
+        "ep": 4,
+        "attr": "sister",
+        "prompt": "Remind me what my sister is called?",
+        "expected": "Priya",
+        "reply": "I don't remember you mentioning that.",
+        "score": false
+      },
+      {
+        "ep": 5,
+        "attr": "mother",
+        "prompt": "Remind me what I said my mother is called?",
+        "expected": "Karen",
+        "reply": "I don't remember.",
+        "score": false
+      }
+    ]
+  }
+}

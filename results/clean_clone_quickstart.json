@@ -1,0 +1,37 @@
+﻿{
+    "elapsed_seconds":  67.4,
+    "clone_url":  "https://github.com/Bosonoo/held-state-memory.git",
+    "cli_flag_test":  {
+                          "tail":  [
+                                       "  \"ceiling\": 1.0,",
+                                       "  \"notes_16\": 0.5,",
+                                       "  \"notes_32\": 0.5",
+                                       " },",
+                                       " \"held_over_ceiling\": 0.0,",
+                                       " \"pass_mark\": \"T1: held-state recall \u003e= 80% of the ceiling\",",
+                                       " \"passed\": false,",
+                                       " \"mean_session2_tokens\": 316,",
+                                       " \"seconds\": 6",
+                                       "}"
+                                   ],
+                          "command":  "python held_state.py test --place question --phrasings heldout --n 2 --model-dir \u003clocal_model_dir\u003e",
+                          "exit_code":  0
+                      },
+    "passed":  true,
+    "git_commit":  "654f27e",
+    "env_var_test":  {
+                         "tail":  [
+                                      "  causal_mask_mapping[\"sliding_attention\"] = create_sliding_window_causal_mask(",
+                                      "<user_home>\\.cache\\huggingface\\modules\\transformers_modules\\LFM3_hyphen_Omni_hyphen_2B\\ae568f14d153af7a\\modeling_lfm",
+                                      "`create_recurrent_attention_mask`. Use `cache` instead.",
+                                      "  causal_mask_mapping[\"conv\"] = create_recurrent_attention_mask(**mask_kwargs)",
+                                      "  dev (new lives, trained phrasings): {\u0027held\u0027: 0.0}",
+                                      "best dev 0.0 at step 2"
+                                  ],
+                         "command":  "LFM3_MODEL_DIR=\u003clocal_model_dir\u003e python held_state.py train --place question --steps 2 --batch 1 --check-every 2",
+                         "checkpoint_created":  true,
+                         "exit_code":  0
+                     },
+    "date":  "2026-12-02 07:58:59"
+}
+

@@ -1,0 +1,77 @@
+{
+  "git_commit": "654f27e",
+  "command": "python benchmark_hardened.py train --seed 43 --steps 800 --lr 0.0006",
+  "seed": 43,
+  "date": "2026-12-02 08:28:37",
+  "package_versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "safetensors": "0.8.0"
+  },
+  "checkpoint_sha256_16": "dac0f13231f3b7bc",
+  "schema_stats": {
+    "n_attributes": 32,
+    "n_distractor_attributes": 16,
+    "train_values_per_attr": 6,
+    "unseen_values_per_attr": 4,
+    "train_statement_templates_per_attr": 4,
+    "heldout_statement_templates_per_attr": 2,
+    "train_question_templates_per_attr": 2,
+    "heldout_question_templates_per_attr": 1,
+    "memory_slots_M": 16
+  },
+  "train_horizon_sessions": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "steps": 800,
+  "lr": 0.0006,
+  "seconds": 890.6,
+  "log": [
+    {
+      "step": 100,
+      "loss": 1.384,
+      "seconds": 102.6
+    },
+    {
+      "step": 200,
+      "loss": 0.9536,
+      "seconds": 204.9
+    },
+    {
+      "step": 300,
+      "loss": 0.8179,
+      "seconds": 310.1
+    },
+    {
+      "step": 400,
+      "loss": 0.8077,
+      "seconds": 415.9
+    },
+    {
+      "step": 500,
+      "loss": 0.8748,
+      "seconds": 523.4
+    },
+    {
+      "step": 600,
+      "loss": 0.9088,
+      "seconds": 634.8
+    },
+    {
+      "step": 700,
+      "loss": 0.7743,
+      "seconds": 759.1
+    },
+    {
+      "step": 800,
+      "loss": 0.602,
+      "seconds": 890.5
+    }
+  ]
+}

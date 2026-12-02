@@ -2,11 +2,11 @@
 
 **Transcript-free, fixed-size persistent memory for frozen language models** — an open research project by **Bosonoo** under GNU AGPL-3.0.
 
-Instead of storing chat transcripts or stuffing growing text summaries into prompts, a user's persistent state lives in $M$ compact vectors ($S \in \mathbb{R}^{M \times d}$, ~128 KB for $M=16, d=2048$). Questions are strictly **read-only** (preventing access drift), and writes occur only via a learned per-slot gate $S \leftarrow (1 - g) S + g C$ committed atomically at session end.
+Instead of storing chat transcripts or stuffing growing text summaries into prompts, a user's persistent state lives in $M$ compact vectors ($S \in \mathbb{R}^{M \times d}$, ~128 KB for $M=16, d=2048$). **The advantage of held-state memory is constant prompt tokens (`16` read tokens regardless of conversation history), not disk storage size** (128 KB of float vectors is larger on disk than a few lines of plain text). Questions are strictly **read-only** (preventing access drift), and writes occur only via a learned per-slot gate $S \leftarrow (1 - g) S + g C$ committed atomically at session end.
 
 > **Base Model Notice (Not Included):** No pretrained model weights or third-party checkpoints are included in this repository. All experiments were tested locally and offline using **Liquid AI's `LFM3-Omni-2B`** (downloaded separately under the [LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM3-Omni-2B)), kept 100% frozen.
 >
-> **Evidence Ledger:** Every number below links directly to its committed result file (including git commit, command, seed, package versions, checkpoint SHA-256, and per-episode rows) and is indexed in **[EVIDENCE.md](EVIDENCE.md)**.
+> **Evidence Ledger & CI:** Every number below links directly to its committed result file and is indexed in **[EVIDENCE.md](EVIDENCE.md)**. No-GPU scoring, schema-disjointness, and Wilson-CI unit tests run on every push via [GitHub Actions CI](.github/workflows/ci.yml).
 >
 > **Standalone Clean-Clone Verified:** Cloned fresh from GitHub at `654f27e` and verified end-to-end with both `LFM3_MODEL_DIR` and `--model-dir` ([results/clean_clone_quickstart.json](results/clean_clone_quickstart.json)).
 
@@ -46,7 +46,8 @@ Evaluated on the 8 core attributes (`16` held-out statement + `8` held-out quest
 
 Code and settings frozen at commit `654f27e` before evaluation. Three independent seeds (`42, 43, 44`) trained from random initialization for `800` steps on `32` attributes (`6` train values/attr, `1–5` session horizon with real facts in every session) and evaluated once (`n = 200` episodes/test/seed = `600` pooled) on **strictly unseen values (`4`/attr, `0%` train overlap)** and held-out templates (`64` statement + `32` question templates) ([hardened_summary_3seeds.json](results/hardened/hardened_summary_3seeds.json), [baselines_multisession.json](results/hardened/baselines_multisession.json)):
 
-### Multi-Session Horizon (`1, 3, 5` In-Dist vs. `8, 12` Beyond-Training; Real Fact Every Session; Unseen Values)
+### Multi-Session Horizon (`1, 3, 5` In-Dist vs. `8, 12` Beyond-Training; Real Fact Every Session; Unseen Values — Preserved v1 Run `@ 654f27e`)
+*(Note: The v1 results below were frozen and executed at commit `654f27e` on `--eval-seed 99000` and are preserved untouched in `results/hardened/`. The three seeds ran on the same 200 episodes, so pooled `k/600` is non-independent. `benchmark_hardened.py` has now been upgraded to v2 — whole-word primary scoring, 32-token answer limit, dev split, 16/64/128-token rolling notes across all 5 tasks, global schema disjointness assertion, and 10k paired bootstrap — ready for v2 runs into `results/hardened_v2/`.)*
 
 | Arm (Scoring) | `h = 1` | `h = 3` | `h = 5` *(max train)* | `h = 8` *(beyond train)* | `h = 12` *(>2× train)* |
 |---|---|---|---|---|---|
@@ -75,18 +76,20 @@ Code and settings frozen at commit `654f27e` before evaluation. Three independen
 
 Kept for full transparency alongside the hardened findings above:
 
-### T1 & T5 (`100` Episodes Over `16` Held-Out Statement + `8` Question Templates, Seen Values, Substring Match)
-2-stage schedule for `place=question`: `600` steps @ `lr=5e-4`, then resumed `+900` steps @ `lr=3e-4` (`1,500` cumulative) ([t1_t5_summary.json](results/t1_t5_summary.json), [t1_t5_question_episodes.json](results/t1_t5_question_episodes.json), [t1_t5_start_episodes.json](results/t1_t5_start_episodes.json)):
+### T1 & T5 (`100` Episodes Over `16` Held-Out Statement + `8` Question Templates, Seen Values)
+2-stage schedule for `place=question`: `600` steps @ `lr=5e-4`, then resumed `+900` steps @ `lr=3e-4` (`1,500` cumulative) ([t1_t5_summary.json](results/t1_t5_summary.json), [t1_t5_question_episodes.json](results/t1_t5_question_episodes.json), [t1_t5_start_episodes.json](results/t1_t5_start_episodes.json)). Re-scored with identical **whole-word matching** across all arms (verified in [tests/test_benchmark_hardened.py](tests/test_benchmark_hardened.py)):
 
-| Arm | Recall (`k/n`) | vs. Full-Transcript Ceiling | Stored Transcript |
+| Arm | Whole-Word Recall (`k/n`) | Bare Exact Match (`k/n`) | Prompt Budget |
 |---|---:|---:|---|
-| Floor (no memory) | `0/100` (`0.0%`) | — | None |
-| Text notes (32-word budget, `notes_32`) | `41/100` (`41.0%`) | 44.6% | Text summary |
-| Text notes (16-word budget, `notes_16`) | `49/100` (`49.0%`) | 53.3% | Text summary |
-| Full-transcript ceiling (Session 1 in prompt) | `92/100` (`92.0%`) | 100.0% | Full chat log |
-| Held-State 16 slots, `place=start` (`600` steps) | `41/100` (`41.0%`) | 44.6% | None (128 KB) |
-| Held-State 16 slots, `place=question` (Stage 1: `600` steps) | `64/100` (`64.0%`) | 69.6% | None (128 KB) |
-| Held-State 16 slots, `place=question` (`600 + 900 = 1,500` cumulative) | `99/100` (`99.0%`) | 107.6% | None (128 KB) |
+| Floor (no memory) | `0/100` (`0.0%`) | `0/100` | `0` extra tokens |
+| Text notes (32-word budget, `notes_32`) | `41/100` (`41.0%`) | `0/100` | Up to 32 words |
+| Text notes (16-word budget, `notes_16`) | `49/100` (`49.0%`) | `1/100` | Up to 16 words |
+| Full-transcript ceiling (Session 1 in prompt) | `92/100` (`92.0%`) | `1/100` | Full Session 1 log |
+| Held-State 16 slots, `place=start` (`600` steps) | `41/100` (`41.0%`) | — | `16` read tokens |
+| Held-State 16 slots, `place=question` (Stage 1: `600` steps) | `64/100` (`64.0%`) | — | `16` read tokens |
+| Held-State 16 slots, `place=question` (`600 + 900 = 1,500` cumulative) | `99/100` (`99.0%`) | `99/100` | `16` read tokens |
+
+*(Note: On the full-transcript ceiling, `92/100` vs `99/100` whole-word, **5 of the 8 full-transcript misses were spelling or word-form differences** — `lasagne` → `Lasagna` ×3, `fishing` → `fish`, `surfing` → `surf`; only 3 were genuine recall misses.)*
 
 ### Preliminary V1 vs. V2 Arena (`n = 35`, 1 Seed, Train Horizon `1–6` Sessions, Seen Values)
 ([t2_t3_t6_v1_t1_only.json](results/t2_t3_t6_v1_t1_only.json), [t2_t3_t6_v2.json](results/t2_t3_t6_v2.json)):

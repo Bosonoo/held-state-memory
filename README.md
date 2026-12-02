@@ -103,13 +103,16 @@ Kept for full transparency alongside the hardened findings above:
 ```text
 attach.py                        Frozen-backbone accessor
 lfm3_core.py                     Standalone offline LFM3-Omni-2B loader (--model-dir / LFM3_MODEL_DIR)
-held_state.py                    HeldState module (reader, writer, per-slot gate) + T1/T5 benchmark
+held_state.py                    Original linear HeldState module (reader, writer, gate) + T1/T5 benchmark
+pointer_state.py                 v2 open-vocabulary SaliencePointerHeldState (2 prefix + 14 token-manifold slots)
 memory_store.py                  Crash-proof, versioned atomic state persistence (.tmp -> fsync -> replace)
 arena_t2_t3_t6.py                Preliminary 8-attribute T2/T3/T6 trainer & evaluator
-benchmark_hardened.py            Hardened 32-attribute multi-seed benchmark (disjoint values, exact scoring, Wilson CIs)
-requirements.txt                 Standalone Python dependencies
+benchmark_hardened.py            Hardened v2 32-attribute multi-seed benchmark (whole-word primary, dev split, 16/64/128 notes, 10k paired bootstrap)
+run_v2_frozen.py                 One-command clean-tree runner for the frozen v2 3-seed + baselines suite
+tests/test_benchmark_hardened.py No-GPU unit tests (T1 re-score, schema disjointness, Wilson CI, T6 cues, pointer CPU check)
+requirements.txt                 Standalone Python dependencies (transformers>=5.20.2,<5.40.0)
 EVIDENCE.md                      Complete claim -> command -> file -> value -> verdict table
-results/                         All committed summaries, episode logs, clean-clone proof & hardened 3-seed runs
+results/                         All committed summaries, episode logs, clean-clone proof & hardened runs
 LICENSE                          GNU Affero General Public License v3.0 (AGPL-3.0)
 ```
 
@@ -121,9 +124,9 @@ pip install -r requirements.txt
 # Point to your local LFM3-Omni-2B download:
 export LFM3_MODEL_DIR=/path/to/LFM3-Omni-2B
 
-# Reproduce hardened 3-seed benchmark:
-python benchmark_hardened.py train --seed 42 --steps 800 --model-dir "$LFM3_MODEL_DIR"
-python benchmark_hardened.py baselines --n 200 --model-dir "$LFM3_MODEL_DIR"
-python benchmark_hardened.py eval --weights parts/hardened_s42.safetensors --seed-tag s42 --n 200 --model-dir "$LFM3_MODEL_DIR"
-python benchmark_hardened.py aggregate
+# Run no-GPU unit tests:
+python tests/test_benchmark_hardened.py
+
+# Run the complete frozen v2 3-seed + all-5-task baselines suite in one command:
+python run_v2_frozen.py --model-dir "$LFM3_MODEL_DIR"
 ```

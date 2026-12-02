@@ -3,13 +3,18 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 from pathlib import Path
+
+import torch
+from safetensors.torch import load_file, save_file
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import benchmark_hardened as bh  # noqa: E402
+from pointer_state import N_DATA_SLOTS, N_PREFIX, SaliencePointerHeldState  # noqa: E402
 
 
 def test_rescore_committed_t1_log():
@@ -100,6 +105,63 @@ def test_shared_episode_pairing_and_dev_split():
     assert len(dev["dev_h1"]) == 5 and len(dev["dev_h1"][0]["qf"]) == 16  # 8 turns = 16 messages (same as test!)
 
 
+def test_open_train_pool_zero_overlap():
+    """Open-vocabulary training pool has >=1000 values with 0% overlap with dev/unseen and is caught by T6."""
+    tot = sum(len(v) for v in bh.OPEN_TRAIN_POOL.values())
+    assert tot >= 1000, f"Expected >=1000 open train values, got {tot}"
+    dev_all = {v.lower() for sc in bh.SCHEMA.values() for v in sc["dev_vals"]}
+    unseen_all = {v.lower() for sc in bh.SCHEMA.values() for v in sc["unseen_vals"]}
+    open_all = {v.lower() for vals in bh.OPEN_TRAIN_POOL.values() for v in vals}
+    assert not (open_all & dev_all), f"Open train/dev overlap: {open_all & dev_all}"
+    assert not (open_all & unseen_all), f"Open train/unseen overlap: {open_all & unseen_all}"
+    # Open-train value for asked attribute must count as hallucination even alongside an abstention cue
+    r = bh.score_t6_strict("I'm not sure, maybe Barnaby?", "pet")
+    assert r["abstained"] is False and r["hallucinated"] is True
+
+
+def test_salience_pointer_state_cpu_and_safetensors():
+    """Pure-CPU test of SaliencePointerHeldState: shapes, free-slot allocation, overwrite+compact, save/load."""
+    torch.manual_seed(0)
+    d, d_h, d_key = 64, 32, 16
+    pad_emb = torch.zeros(d)
+    prefix_init = torch.ones(N_PREFIX, d)
+    mod = SaliencePointerHeldState(pad_emb, prefix_init, d=d, m_data=N_DATA_SLOTS, d_h=d_h, d_key=d_key)
+
+    s0 = mod.init_state()
+    assert s0[0].shape == (N_DATA_SLOTS, d)
+    assert s0[1].shape == (N_DATA_SLOTS, d_key)
+    assert s0[2].shape == (N_DATA_SLOTS,)
+    assert mod.read(s0).shape == (N_PREFIX + N_DATA_SLOTS, d)
+
+    # Test contiguous left-compaction after erasing a middle hole
+    sv = pad_emb.unsqueeze(0).repeat(N_DATA_SLOTS, 1)
+    sk = torch.zeros(N_DATA_SLOTS, d_key)
+    so = torch.zeros(N_DATA_SLOTS)
+    sv[0] = 1.0; so[0] = 1.0  # slot 0 occupied
+    sv[2] = 2.0; so[2] = 1.0  # slot 2 occupied (slot 1 is an erased hole)
+    sv_c, _, so_c = mod._compact_left(sv, sk, so)
+    assert torch.allclose(sv_c[0], torch.ones(d)) and torch.allclose(sv_c[1], torch.full((d,), 2.0))
+    assert float(so_c.sum()) == 2.0 and float(so_c[2]) == 0.0
+
+    # Test forward update & safetensors checkpoint round-trip + arch autodetect
+    e_tok = torch.randn(8, d)
+    h_tok = torch.randn(8, d)
+    s1, info = mod.update(s0, e_tok, h_tok, hard_eval=True)
+    assert s1[0].shape == (N_DATA_SLOTS, d) and info["p_sal"].shape == (8,)
+
+    with tempfile.TemporaryDirectory() as td:
+        p_ptr = Path(td) / "ptr.safetensors"
+        save_file({k: v.detach().float().cpu().contiguous() for k, v in mod.state_dict().items()}, str(p_ptr))
+        assert bh._detect_arch(p_ptr, "auto") == "pointer"
+        mod2 = SaliencePointerHeldState(pad_emb, prefix_init, d=d, m_data=N_DATA_SLOTS, d_h=d_h, d_key=d_key)
+        mod2.load_state_dict(load_file(str(p_ptr)))
+        assert torch.allclose(mod.mem_prefix, mod2.mem_prefix)
+
+        p_lin = Path(td) / "lin.safetensors"
+        save_file({"s0": torch.zeros(16, 64), "read.weight": torch.eye(64)}, str(p_lin))
+        assert bh._detect_arch(p_lin, "auto") == "linear"
+
+
 if __name__ == "__main__":
     for fn in (
         test_rescore_committed_t1_log,
@@ -107,6 +169,8 @@ if __name__ == "__main__":
         test_wilson_interval_and_paired_bootstrap,
         test_t6_strict_freeform_cues_and_no_false_guesses,
         test_shared_episode_pairing_and_dev_split,
+        test_open_train_pool_zero_overlap,
+        test_salience_pointer_state_cpu_and_safetensors,
     ):
         fn()
         print(f"PASS  {fn.__name__}")

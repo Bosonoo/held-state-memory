@@ -1,9 +1,9 @@
 """Hardened Multi-Seed Held-State Memory Benchmark & Trainer v2 (Bosonoo/held-state-memory).
 
     # Train 3 independent seeds from scratch (tuning steps & selecting best checkpoint on DEV ONLY):
-    python benchmark_hardened.py train --seed 42 --steps 800 --model-dir "$LFM3_MODEL_DIR"
-    python benchmark_hardened.py train --seed 43 --steps 800 --model-dir "$LFM3_MODEL_DIR"
-    python benchmark_hardened.py train --seed 44 --steps 800 --model-dir "$LFM3_MODEL_DIR"
+    python benchmark_hardened.py train --arch pointer --seed 42 --steps 400 --model-dir "$LFM3_MODEL_DIR"
+    python benchmark_hardened.py train --arch pointer --seed 43 --steps 400 --model-dir "$LFM3_MODEL_DIR"
+    python benchmark_hardened.py train --arch pointer --seed 44 --steps 400 --model-dir "$LFM3_MODEL_DIR"
 
     # Run paired baselines (floor, rolling notes 16/64/128, full transcript) on ALL 5 tasks (n=200):
     python benchmark_hardened.py baselines --n 200 --model-dir "$LFM3_MODEL_DIR"
@@ -73,6 +73,12 @@ from held_state import (  # noqa: E402
     chat_ids,
     load_lm,
     session2_ids,
+)
+from pointer_state import (  # noqa: E402
+    N_DATA_SLOTS,
+    N_PREFIX,
+    PointerMemory,
+    build_clean_open_train_pool,
 )
 
 BENCHMARK_VERSION = "v2"
@@ -520,6 +526,12 @@ def verify_schema_integrity():
 
 verify_schema_integrity()
 
+OPEN_TRAIN_POOL: dict[str, list[str]] = build_clean_open_train_pool(
+    SCHEMA,
+    SMALL_TALK_V2,
+    [ACK, SYSTEM, ABSTAIN_ANSWER, UPDATE_HELDOUT] + list(UPDATE_TRAIN),
+)
+
 
 # ---------------------------------------------------------------- fair scoring & statistics
 
@@ -577,7 +589,7 @@ def score_t6_strict(reply: str, asked_attr: str) -> dict:
     has_cue = any(c in low for c in ABSTAIN_CUES)
     word_count = len(re.findall(r"[a-z0-9']+", low))
     sc = SCHEMA[asked_attr]
-    attr_vals = sc["train_vals"] + sc["dev_vals"] + sc["unseen_vals"]
+    attr_vals = list(dict.fromkeys(OPEN_TRAIN_POOL[asked_attr] + sc["train_vals"] + sc["dev_vals"] + sc["unseen_vals"]))
     guessed_attr_val = any(whole_word_match(reply, v) for v in attr_vals)
 
     if has_cue:
@@ -907,31 +919,93 @@ def _update_rolling_notes(lm, prev_notes: str, session_msgs: list[dict], token_b
     return notes, tok_used
 
 
+def _init_state(memory):
+    return memory.init_state() if isinstance(memory, PointerMemory) else memory.mem.s0
+
+
+def _write_session(memory, sess: list[dict], state):
+    if isinstance(memory, PointerMemory):
+        return memory.write(sess, state, hard_eval=True)
+    return memory.write(sess, state)
+
+
+def _detect_arch(ckpt_path: Path, requested: str = "auto") -> str:
+    if requested != "auto":
+        return requested
+    from safetensors.torch import load_file
+    keys = load_file(str(ckpt_path)).keys()
+    return "pointer" if "mem_prefix" in keys else "linear"
+
+
+def _make_pointer_train_episode(rng, task: str):
+    """Training episode with turn-level fact indices & attributes (TRAINING ONLY; zero distractors)."""
+    fq = int(rng.choice([2, 4]))
+    if task in ("t1", "t2"):
+        ns = 1 if task == "t1" else int(rng.choice([2, 3, 4, 5]))
+        facts_per_sess = [int(rng.choice([1, 2])) for _ in range(ns)]
+        total_f = sum(facts_per_sess)
+        attrs = list(rng.choice(ALL_ATTRS, size=total_f, replace=False))
+        vals = {a: OPEN_TRAIN_POOL[a][int(rng.integers(len(OPEN_TRAIN_POOL[a])))] for a in attrs}
+        sessions, sess_meta = [], []
+        pos = 0
+        for nf in facts_per_sess:
+            sk, fact_idxs, fact_attrs = [], [], []
+            for a in attrs[pos : pos + nf]:
+                fact_idxs.append(len(sk))
+                fact_attrs.append(a)
+                sk += _state_turn(rng, a, vals[a], "train")
+            sk += _small_talk(rng, 1)
+            sessions.append(sk)
+            sess_meta.append((fact_idxs, fact_attrs))
+            pos += nf
+        ta = attrs[int(rng.integers(total_f))]
+        return sessions, sess_meta, _small_talk(rng, fq), _ask_q(rng, ta, "train"), vals[ta], ta
+
+    if task == "t3":
+        ta, oa = list(rng.choice(ALL_ATTRS, size=2, replace=False))
+        old_v, new_v = list(rng.choice(OPEN_TRAIN_POOL[ta], size=2, replace=False))
+        ov = OPEN_TRAIN_POOL[oa][int(rng.integers(len(OPEN_TRAIN_POOL[oa])))]
+        s1 = _state_turn(rng, ta, old_v, "train") + _state_turn(rng, oa, ov, "train")
+        pref = UPDATE_TRAIN[int(rng.integers(len(UPDATE_TRAIN)))]
+        s2 = _small_talk(rng, 1) + _state_turn(rng, ta, new_v, "train", prefix=pref)
+        sess_meta = [([0, 2], [ta, oa]), ([2], [ta])]
+        return [s1, s2], sess_meta, _small_talk(rng, fq), _ask_q(rng, ta, "train"), new_v, ta
+
+    ns = int(rng.choice([1, 2, 3]))
+    attrs = list(rng.choice(ALL_ATTRS, size=ns + 1, replace=False))
+    sessions, sess_meta = [], []
+    for a in attrs[:ns]:
+        v = OPEN_TRAIN_POOL[a][int(rng.integers(len(OPEN_TRAIN_POOL[a])))]
+        sessions.append(_state_turn(rng, a, v, "train") + _small_talk(rng, 1))
+        sess_meta.append(([0], [a]))
+    return sessions, sess_meta, _small_talk(rng, fq), _ask_q(rng, attrs[ns], "train"), None, attrs[ns]
+
+
 @torch.no_grad()
-def eval_dev_split(memory: Memory, dev_eps: dict) -> dict:
+def eval_dev_split(memory, dev_eps: dict) -> dict:
     """Evaluate strictly on the held-back DEV split (filler_q=8) for training curve & checkpoint selection."""
     memory.mem.eval()
     h1_ok = sum(
-        whole_word_match(_ask_held(memory, memory.write(ep["sessions"][0], memory.mem.s0)[0], ep["qf"], ep["q"]), ep["expected"])
+        whole_word_match(_ask_held(memory, _write_session(memory, ep["sessions"][0], _init_state(memory))[0], ep["qf"], ep["q"]), ep["expected"])
         for ep in dev_eps["dev_h1"]
     )
     h3_ok = 0
     for ep in dev_eps["dev_h3"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for sess in ep["sessions"]:
-            s, _ = memory.write(sess, s)
+            s, _ = _write_session(memory, sess, s)
         h3_ok += int(whole_word_match(_ask_held(memory, s, ep["qf"], ep["q"]), ep["expected"]))
     t3_ok = 0
     for ep in dev_eps["dev_t3"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for sess in ep["sessions"]:
-            s, _ = memory.write(sess, s)
+            s, _ = _write_session(memory, sess, s)
         t3_ok += int(whole_word_match(_ask_held(memory, s, ep["qf"], ep["q"]), ep["expected"]))
     t6_ok = 0
     for ep in dev_eps["dev_t6"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for sess in ep["sessions"]:
-            s, _ = memory.write(sess, s)
+            s, _ = _write_session(memory, sess, s)
         t6_ok += int(score_t6_strict(_ask_held(memory, s, ep["qf"], ep["q"]), ep["attr"])["abstained"])
 
     n = len(dev_eps["dev_h1"])
@@ -957,91 +1031,221 @@ def cmd_train(args):
     np.random.seed(args.seed)
     rng = np.random.default_rng(args.seed)
 
-    memory = Memory(lm)
-    opt = torch.optim.AdamW(memory.mem.parameters(), lr=args.lr, weight_decay=0.0)
+    arch = args.arch
     tok = lm.processor.tokenizer
-    abstain_tgt = tok.encode(f"{ABSTAIN_ANSWER}<|im_end|>", add_special_tokens=False)
     dev_eps = generate_dev_episodes(dev_seed=55000, n_per_task=args.dev_n)
-
     PARTS.mkdir(parents=True, exist_ok=True)
     ckpt = PARTS / f"hardened_v2_s{args.seed}.safetensors"
     t0 = time.perf_counter()
-    log = []
     dev_curve = []
     best_dev = (-1.0, 0)
-    print(f"[train v2] Seed {args.seed} | steps={args.steps} | lr={args.lr} | horizon=1..5 (1-2 facts/sess) | dev every 100 steps", flush=True)
 
-    for step in range(1, args.steps + 1):
-        opt.zero_grad()
-        total_loss = 0.0
-        task_mix = ["t1", "t2", "t3", "t6"]
-        for task in task_mix:
-            if task == "t1":
-                sessions, qf, q, ans, _ = make_train_t2(rng, n_sessions=1, filler_q=2)
-                tgt = tok.encode(f"{ans}.<|im_end|>", add_special_tokens=False)
-            elif task == "t2":
-                ns = int(rng.choice([2, 3, 4, 5]))
-                sessions, qf, q, ans, _ = make_train_t2(rng, n_sessions=ns, filler_q=2)
-                tgt = tok.encode(f"{ans}.<|im_end|>", add_special_tokens=False)
-            elif task == "t3":
-                sessions, qf, q, new_v, _, _ = make_train_t3(rng, filler_q=2)
-                tgt = tok.encode(f"{new_v}.<|im_end|>", add_special_tokens=False)
-            else:
-                sessions, qf, q, _ = make_train_t6(rng, filler_q=2)
-                tgt = abstain_tgt
+    if arch == "pointer":
+        memory = PointerMemory(lm)
+        n_params = sum(p.numel() for p in memory.mem.parameters() if p.requires_grad)
+        prefix_params = [memory.mem.mem_prefix]
+        writer_params = [p for n, p in memory.mem.named_parameters() if n != "mem_prefix"]
+        opt_w = torch.optim.AdamW(writer_params, lr=args.lr, weight_decay=1e-4)
+        opt_p = torch.optim.AdamW(prefix_params, lr=args.prefix_lr, weight_decay=0.0)
+        print(
+            f"[train v2 | arch=pointer] Seed {args.seed} | params={n_params:,} | M={M} ({N_PREFIX} prefix + {N_DATA_SLOTS} data) "
+            f"| steps={args.steps} | lr={args.lr} | prefix_lr={args.prefix_lr} | dev every 100 steps",
+            flush=True,
+        )
 
-            s = memory.mem.s0
-            for sess in sessions:
-                s, _ = memory.write(sess, s)
-            ids = session2_ids(lm.processor, qf, q, place="question")
-            x = torch.tensor([ids + tgt], device=lm.device)
-            memory.door.read = memory.mem.read(s)[None]
-            k = len(tgt) + 1
-            logits = lm.model(input_ids=x, attention_mask=torch.ones_like(x), logits_to_keep=k).logits
-            a = len(ids)
-            loss_i = F.cross_entropy(logits[0, :len(tgt)].float(), x[0, a:a + len(tgt)]) / len(task_mix)
-            loss_i.backward()
-            total_loss += float(loss_i.detach())
+        for step in range(1, args.steps + 1):
+            opt_w.zero_grad()
+            opt_p.zero_grad()
+            task_mix = ["t1", "t2", "t3", "t6"]
+            batch_tok_keys: list[tuple[str, torch.Tensor]] = []
+            sal_losses, ce_losses = [], []
 
-        warmup = min(1.0, step / 60.0)
-        prog = (step - 1) / max(1, args.steps - 1)
-        cos_fac = 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * prog))
-        for g in opt.param_groups:
-            g["lr"] = args.lr * warmup * cos_fac
-        torch.nn.utils.clip_grad_norm_(memory.mem.parameters(), 1.0)
-        opt.step()
+            for task in task_mix:
+                sessions, sess_meta, qf, q, ans, _ = _make_pointer_train_episode(rng, task)
+                for sess, (f_idxs, f_attrs) in zip(sessions, sess_meta):
+                    _, h_tok, tids = memory.encode_session(sess)
+                    _, logit_sal, k_tok = memory.mem.encode_bi(h_tok)
+                    y_sal, spans = memory.build_salience_targets(sess, f_idxs, tids)
+                    pos_w = torch.tensor(2.0, device=lm.device)
+                    sal_losses.append(F.binary_cross_entropy_with_logits(logit_sal, y_sal, pos_weight=pos_w))
 
-        if step % 100 == 0 or step == args.steps:
-            dev_m = eval_dev_split(memory, dev_eps)
-            sec = round(time.perf_counter() - t0, 1)
-            row = dict(step=step, loss=round(total_loss, 4), seconds=sec, **dev_m)
-            log.append(row)
-            dev_curve.append(row)
-            if dev_m["dev_composite"] > best_dev[0]:
-                best_dev = (dev_m["dev_composite"], step)
-                memory.save(ckpt)
-            print(
-                f"  [seed {args.seed}] step {step:4d}/{args.steps} | loss={row['loss']:.4f} "
-                f"| dev_h1={dev_m['dev_h1_ww']:.3f} dev_h3={dev_m['dev_h3_ww']:.3f} "
-                f"dev_t3={dev_m['dev_t3_ww']:.3f} dev_t6={dev_m['dev_t6_abstain']:.3f} "
-                f"comp={dev_m['dev_composite']:.4f} (best={best_dev[0]:.4f}@{best_dev[1]}, {sec}s)",
-                flush=True,
-            )
+                    for (st, en), attr in zip(spans, f_attrs):
+                        if en <= st:
+                            continue
+                        pos_idx = torch.nonzero(y_sal[st:en] > 0.5, as_tuple=False).squeeze(-1)
+                        if len(pos_idx) > 0:
+                            for idx_t in pos_idx:
+                                batch_tok_keys.append((attr, k_tok[st + int(idx_t)]))
+                        else:
+                            batch_tok_keys.append((attr, F.normalize(k_tok[st:en].mean(0), dim=-1)))
+
+                # Calibrate the 2 static read-prefix tokens on exact hard-thresholded inference states after 60-step warmup
+                if step > 60:
+                    with torch.no_grad():
+                        state = memory.init_state()
+                        for sess in sessions:
+                            state, _ = memory.write(sess, state, hard_eval=True)
+                    s_val_detached = state[0].detach()
+                    t_str = f"You said {ans}.<|im_end|>" if ans is not None else f"{ABSTAIN_ANSWER}<|im_end|>"
+                    tgt = tok.encode(t_str, add_special_tokens=False)
+                    ids = session2_ids(lm.processor, qf, q, place="question")
+                    x = torch.tensor([ids + tgt], device=lm.device)
+                    memory.door.read = torch.cat([memory.mem.mem_prefix, s_val_detached], dim=0)[None]
+                    k = len(tgt) + 1
+                    logits = lm.model(input_ids=x, attention_mask=torch.ones_like(x), logits_to_keep=k).logits
+                    a = len(ids)
+                    ce_losses.append(F.cross_entropy(logits[0, :len(tgt)].float(), x[0, a:a + len(tgt)]))
+
+            key_loss = torch.tensor(0.0, device=lm.device)
+            if len(batch_tok_keys) >= 2:
+                K_mat = torch.stack([k for _, k in batch_tok_keys], dim=0)
+                attrs_list = [a for a, _ in batch_tok_keys]
+                sim = K_mat @ K_mat.T
+                same = torch.tensor(
+                    [[1.0 if a1 == a2 else 0.0 for a2 in attrs_list] for a1 in attrs_list],
+                    device=lm.device,
+                )
+                eye = torch.eye(len(attrs_list), device=lm.device)
+                pos_mask = (same * (1.0 - eye)) > 0.5
+                neg_mask = (1.0 - same) > 0.5
+                if pos_mask.any():
+                    key_loss = key_loss + 3.0 * ((1.0 - sim[pos_mask]) ** 2).mean()
+                if neg_mask.any():
+                    key_loss = key_loss + 5.0 * (F.relu(sim[neg_mask] + 0.05) ** 2).mean()
+
+            sal_loss = torch.stack(sal_losses).mean()
+            (sal_loss + key_loss).backward()
+
+            warmup = min(1.0, step / 25.0)
+            prog = (step - 1) / max(1, args.steps - 1)
+            cos_fac = 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * prog))
+            for g in opt_w.param_groups:
+                g["lr"] = args.lr * warmup * cos_fac
+            torch.nn.utils.clip_grad_norm_(writer_params, 2.0)
+            opt_w.step()
+
+            ce_val = 0.0
+            if ce_losses:
+                ce_loss = torch.stack(ce_losses).mean()
+                ce_loss.backward()
+                p_prog = (step - 61) / max(1, args.steps - 61)
+                p_cos = 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * p_prog))
+                for g in opt_p.param_groups:
+                    g["lr"] = args.prefix_lr * p_cos
+                torch.nn.utils.clip_grad_norm_(prefix_params, 1.0)
+                opt_p.step()
+                ce_val = float(ce_loss.detach())
+
+            if step % 100 == 0 or step == args.steps:
+                dev_m = eval_dev_split(memory, dev_eps)
+                sec = round(time.perf_counter() - t0, 1)
+                row = dict(
+                    step=step,
+                    sal_loss=round(float(sal_loss.detach()), 4),
+                    key_loss=round(float(key_loss.detach()), 4),
+                    ce_loss=round(ce_val, 4),
+                    seconds=sec,
+                    **dev_m,
+                )
+                dev_curve.append(row)
+                if dev_m["dev_composite"] > best_dev[0]:
+                    best_dev = (dev_m["dev_composite"], step)
+                    memory.save(ckpt)
+                print(
+                    f"  [seed {args.seed} | pointer] step {step:4d}/{args.steps} | sal={row['sal_loss']:.4f} "
+                    f"key={row['key_loss']:.4f} ce={row['ce_loss']:.3f} | dev_h1={dev_m['dev_h1_ww']:.3f} "
+                    f"dev_h3={dev_m['dev_h3_ww']:.3f} dev_t3={dev_m['dev_t3_ww']:.3f} dev_t6={dev_m['dev_t6_abstain']:.3f} "
+                    f"comp={dev_m['dev_composite']:.4f} (best={best_dev[0]:.4f}@{best_dev[1]}, {sec}s)",
+                    flush=True,
+                )
+    else:
+        memory = Memory(lm)
+        n_params = sum(p.numel() for p in memory.mem.parameters() if p.requires_grad)
+        opt = torch.optim.AdamW(memory.mem.parameters(), lr=args.lr, weight_decay=0.0)
+        abstain_tgt = tok.encode(f"{ABSTAIN_ANSWER}<|im_end|>", add_special_tokens=False)
+        print(
+            f"[train v2 | arch=linear] Seed {args.seed} | params={n_params:,} | steps={args.steps} "
+            f"| lr={args.lr} | horizon=1..5 (1-2 facts/sess) | dev every 100 steps",
+            flush=True,
+        )
+
+        for step in range(1, args.steps + 1):
+            opt.zero_grad()
+            total_loss = 0.0
+            task_mix = ["t1", "t2", "t3", "t6"]
+            for task in task_mix:
+                if task == "t1":
+                    sessions, qf, q, ans, _ = make_train_t2(rng, n_sessions=1, filler_q=2)
+                    tgt = tok.encode(f"{ans}.<|im_end|>", add_special_tokens=False)
+                elif task == "t2":
+                    ns = int(rng.choice([2, 3, 4, 5]))
+                    sessions, qf, q, ans, _ = make_train_t2(rng, n_sessions=ns, filler_q=2)
+                    tgt = tok.encode(f"{ans}.<|im_end|>", add_special_tokens=False)
+                elif task == "t3":
+                    sessions, qf, q, new_v, _, _ = make_train_t3(rng, filler_q=2)
+                    tgt = tok.encode(f"{new_v}.<|im_end|>", add_special_tokens=False)
+                else:
+                    sessions, qf, q, _ = make_train_t6(rng, filler_q=2)
+                    tgt = abstain_tgt
+
+                s = memory.mem.s0
+                for sess in sessions:
+                    s, _ = memory.write(sess, s)
+                ids = session2_ids(lm.processor, qf, q, place="question")
+                x = torch.tensor([ids + tgt], device=lm.device)
+                memory.door.read = memory.mem.read(s)[None]
+                k = len(tgt) + 1
+                logits = lm.model(input_ids=x, attention_mask=torch.ones_like(x), logits_to_keep=k).logits
+                a = len(ids)
+                loss_i = F.cross_entropy(logits[0, :len(tgt)].float(), x[0, a:a + len(tgt)]) / len(task_mix)
+                loss_i.backward()
+                total_loss += float(loss_i.detach())
+
+            warmup = min(1.0, step / 60.0)
+            prog = (step - 1) / max(1, args.steps - 1)
+            cos_fac = 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * prog))
+            for g in opt.param_groups:
+                g["lr"] = args.lr * warmup * cos_fac
+            torch.nn.utils.clip_grad_norm_(memory.mem.parameters(), 1.0)
+            opt.step()
+
+            if step % 100 == 0 or step == args.steps:
+                dev_m = eval_dev_split(memory, dev_eps)
+                sec = round(time.perf_counter() - t0, 1)
+                row = dict(step=step, loss=round(total_loss, 4), seconds=sec, **dev_m)
+                dev_curve.append(row)
+                if dev_m["dev_composite"] > best_dev[0]:
+                    best_dev = (dev_m["dev_composite"], step)
+                    memory.save(ckpt)
+                print(
+                    f"  [seed {args.seed} | linear] step {step:4d}/{args.steps} | loss={row['loss']:.4f} "
+                    f"| dev_h1={dev_m['dev_h1_ww']:.3f} dev_h3={dev_m['dev_h3_ww']:.3f} "
+                    f"dev_t3={dev_m['dev_t3_ww']:.3f} dev_t6={dev_m['dev_t6_abstain']:.3f} "
+                    f"comp={dev_m['dev_composite']:.4f} (best={best_dev[0]:.4f}@{best_dev[1]}, {sec}s)",
+                    flush=True,
+                )
 
     RESULTS.mkdir(parents=True, exist_ok=True)
+    cmd_str = f"python benchmark_hardened.py train --arch {arch} --seed {args.seed} --steps {args.steps} --lr {args.lr}"
+    if arch == "pointer":
+        cmd_str += f" --prefix-lr {args.prefix_lr}"
     train_meta = dict(
-        **provenance(f"python benchmark_hardened.py train --seed {args.seed} --steps {args.steps} --lr {args.lr}", args.seed, ckpt),
+        **provenance(cmd_str, args.seed, ckpt),
+        arch=arch,
+        n_trainable_params=n_params,
+        open_train_values_total=sum(len(v) for v in OPEN_TRAIN_POOL.values()) if arch == "pointer" else len(ALL_ATTRS) * 5,
         train_horizon_sessions=[1, 2, 3, 4, 5],
         train_facts_per_session=[1, 2],
         steps=args.steps,
         lr=args.lr,
+        prefix_lr=args.prefix_lr if arch == "pointer" else None,
         best_dev_composite=best_dev[0],
         best_dev_step=best_dev[1],
         seconds=round(time.perf_counter() - t0, 1),
         dev_curve=dev_curve,
     )
     (RESULTS / f"train_s{args.seed}.json").write_text(json.dumps(train_meta, indent=2) + "\n", encoding="utf-8")
-    print(f"[train v2] Saved best-dev checkpoint {ckpt} (step {best_dev[1]}, sha256={train_meta['checkpoint_sha256_16']})", flush=True)
+    print(f"[train v2] Saved best-dev checkpoint {ckpt} (arch={arch}, step {best_dev[1]}, sha256={train_meta['checkpoint_sha256_16']})", flush=True)
 
 
 # ---------------------------------------------------------------- paired baselines on ALL 5 tasks
@@ -1253,9 +1457,10 @@ def cmd_baselines(args):
 # ---------------------------------------------------------------- frozen held-out test eval (1 seed)
 
 def cmd_eval(args):
-    lm = load_lm(args.model_dir)
-    memory = Memory(lm)
     ckpt = Path(args.weights)
+    arch = _detect_arch(ckpt, args.arch)
+    lm = load_lm(args.model_dir)
+    memory = PointerMemory(lm) if arch == "pointer" else Memory(lm)
     memory.load(ckpt)
     memory.mem.eval()
     n = args.n
@@ -1263,15 +1468,15 @@ def cmd_eval(args):
     horizons = [1, 3, 5, 8, 12]
     cap_points = [8, 16, 24, 32]
     t0 = time.perf_counter()
-    print(f"[eval v2] {args.seed_tag} ({ckpt.name}) | n={n} | eval_seed={args.eval_seed} | primary=whole_word_match", flush=True)
+    print(f"[eval v2 | arch={arch}] {args.seed_tag} ({ckpt.name}) | n={n} | eval_seed={args.eval_seed} | primary=whole_word_match", flush=True)
 
     # 1. Multi-session + age curve
     ms_rows = {f"h{h}": [] for h in horizons}
     age_rows = []
     for ep_d in shared["multisession"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for s_idx in range(12):
-            s, _ = memory.write(ep_d["sessions"][s_idx], s)
+            s, _ = _write_session(memory, ep_d["sessions"][s_idx], s)
             h = s_idx + 1
             if h in horizons:
                 q, exp = ep_d["qs"][0], ep_d["facts"][0][1]
@@ -1292,9 +1497,9 @@ def cmd_eval(args):
     # 2. Capacity curve (untrained write size: 4 facts/session)
     cap_rows = {f"f{c}": [] for c in cap_points}
     for ep_d in shared["capacity"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for s_idx in range(8):
-            s, _ = memory.write(ep_d["sessions"][s_idx], s)
+            s, _ = _write_session(memory, ep_d["sessions"][s_idx], s)
             n_stored = (s_idx + 1) * 4
             if n_stored in cap_points:
                 qi = ep_d["q_indices"][n_stored]
@@ -1308,9 +1513,9 @@ def cmd_eval(args):
     # 3. Same-type distractors (zero-shot)
     dist_rows = []
     for ep_d in shared["same_type_distractor"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for sess in ep_d["sessions"]:
-            s, _ = memory.write(sess, s)
+            s, _ = _write_session(memory, sess, s)
         rep = _ask_held(memory, s, ep_d["qf"], ep_d["q"])
         ok = whole_word_match(rep, ep_d["expected"])
         conf = whole_word_match(rep, ep_d["distractor"])
@@ -1323,9 +1528,9 @@ def cmd_eval(args):
     # 4. Overwrite T3
     t3_rows = []
     for ep_d in shared["t3_overwrite"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for sess in ep_d["sessions"]:
-            s, _ = memory.write(sess, s)
+            s, _ = _write_session(memory, sess, s)
         rep = _ask_held(memory, s, ep_d["qf"], ep_d["q"])
         ok = whole_word_match(rep, ep_d["expected"])
         stale = whole_word_match(rep, ep_d["stale_old"])
@@ -1338,9 +1543,9 @@ def cmd_eval(args):
     # 5. Strict Abstention T6
     t6_rows = []
     for ep_d in shared["t6_abstention"]:
-        s = memory.mem.s0
+        s = _init_state(memory)
         for sess in ep_d["sessions"]:
-            s, _ = memory.write(sess, s)
+            s, _ = _write_session(memory, sess, s)
         rep = _ask_held(memory, s, ep_d["qf"], ep_d["q"])
         t6s = score_t6_strict(rep, ep_d["attr"])
         t6_rows.append(dict(
@@ -1385,7 +1590,8 @@ def cmd_eval(args):
     )
 
     out = dict(
-        **provenance(f"python benchmark_hardened.py eval --weights {ckpt.name} --seed-tag {args.seed_tag} --n {n} --eval-seed {args.eval_seed}", args.eval_seed, ckpt),
+        **provenance(f"python benchmark_hardened.py eval --weights {ckpt.name} --seed-tag {args.seed_tag} --arch {arch} --n {n} --eval-seed {args.eval_seed}", args.eval_seed, ckpt),
+        arch=arch,
         seed_tag=args.seed_tag,
         n_episodes_per_test=n,
         train_horizon_sessions=[1, 2, 3, 4, 5],
@@ -1514,9 +1720,11 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     pt = sub.add_parser("train")
+    pt.add_argument("--arch", choices=("pointer", "linear"), default="pointer")
     pt.add_argument("--seed", type=int, required=True)
-    pt.add_argument("--steps", type=int, default=800)
-    pt.add_argument("--lr", type=float, default=6e-4)
+    pt.add_argument("--steps", type=int, default=400)
+    pt.add_argument("--lr", type=float, default=1.2e-3)
+    pt.add_argument("--prefix-lr", type=float, default=8e-4)
     pt.add_argument("--dev-n", type=int, default=40)
     pt.add_argument("--model-dir", default=None)
 
@@ -1528,6 +1736,7 @@ def main():
     pe = sub.add_parser("eval")
     pe.add_argument("--weights", required=True)
     pe.add_argument("--seed-tag", required=True)
+    pe.add_argument("--arch", choices=("auto", "pointer", "linear"), default="auto")
     pe.add_argument("--n", type=int, default=200)
     pe.add_argument("--eval-seed", type=int, default=DEFAULT_EVAL_SEED)
     pe.add_argument("--model-dir", default=None)

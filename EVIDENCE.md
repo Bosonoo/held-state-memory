@@ -2,6 +2,8 @@
 
 Every quantitative claim in [README.md](README.md) is mapped below to its exact reproduction command, committed result file, measured value (`k/n` and 95% Wilson CI where applicable), and honest pass/fail verdict. Pass marks are never loosened; negative and partial results are retained verbatim.
 
+> **v2 Evaluation Freeze:** Code, scoring rules, schema, and `SaliencePointerHeldState` architecture are frozen at commit **`4b9eb7a`** (CI run `46861168675` **GREEN**, `7/7` no-GPU unit tests passing, zero v2 test episodes run). Tomorrow's single frozen v2 test run writes to `results/hardened_v2/` via `python run_v2_frozen.py --model-dir "$LFM3_MODEL_DIR"`. Prior v1 outputs from freeze `654f27e` remain preserved untouched in `results/hardened/`.
+
 | README Claim | Exact Command | Committed Result File | Exact Value (`k/n`, 95% CI) | Verdict |
 |---|---|---|---|---|
 | **No-GPU benchmark unit tests (T1 re-score, schema & open-train disjointness, Wilson CI, paired bootstrap, T6 free-form cues, SaliencePointerHeldState CPU)** | `python tests/test_benchmark_hardened.py` *(CI)* | Verified on every push in [.github/workflows/ci.yml](.github/workflows/ci.yml) | `7/7` unit test suites pass (asserts T1 `held 99/99`, `ceiling 1/92`, `notes_16 1/49`, `5/8` ceiling word-form misses, zero value/text leaks across 1,070+ open-train + dev + unseen values, CPU pointer state & safetensors round-trip) | **PASS (CI)** |
